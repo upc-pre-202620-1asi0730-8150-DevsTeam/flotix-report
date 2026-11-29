@@ -997,7 +997,7 @@ En este Sprint se completó la versión final del ecosistema Flotix en sus tres 
 
 En el Sprint 4 se consolidó la operación integral de extremo a extremo entre el Landing Page, la Web Application y el RESTful API. Los usuarios ahora se registran e inician sesión mediante credenciales propias o con su cuenta de Google (Google Identity Services), configuran su rol (`Owner`, `Driver` o `Mechanic`) y plan de suscripción al ingresar desde el Landing Page, y operan sobre una flota aislada por `ownerId` con datos persistidos en PostgreSQL. Asimismo, el módulo de monitoreo visualiza el desplazamiento en vivo sobre un mapa interactivo Leaflet alimentado por SignalR, la tienda IoT permite adquirir y vincular dispositivos desde un cuadro de diálogo de compra, y se eliminaron los selectores locales de demostración para garantizar el control de acceso real por rol.
 
-**Video de Demostración de Navegación (Versión Final TB2):** Pendiente
+**Video de Demostración de Navegación (Versión Final TB2): https://www.youtube.com/watch?v=UyDdCkMqcuc
 
 **Screenshots de la Versión Final**
 
@@ -1041,7 +1041,7 @@ En este Sprint se migró el despliegue de la solución hacia infraestructura clo
 
 - **Landing Page:** GitHub Pages (`flotix-website`).
 - **Web Application (Frontend):** AWS Amplify Hosting (`flotix-webapp`).
-- **Web Services (Backend):** contenedor Docker sobre Amazon ECS Express Mode (`flotix-platform`, puerto `8080`).
+- **Web Services (Backend):** Railway (`flotix-platform`, puerto `8080`).
 - **Base de datos relacional:** PostgreSQL en la nube con migraciones automáticas mediante Entity Framework Core.
 - **Proveedor externo de identidad:** Google Cloud Console (OAuth 2.0 / Google Identity Services).
 
@@ -1054,10 +1054,8 @@ En este Sprint se migró el despliegue de la solución hacia infraestructura clo
 
 - **URL Landing Page (GitHub Pages):** https://upc-pre-202620-1asi0730-8150-devsteam.github.io/flotix-website/
 - **URL Web Application (AWS Amplify):** https://main.d2ugxmfadmfqab.amplifyapp.com
-- **URL Backend API (Amazon ECS):** Pendiente de conexión final <!-- Reemplazar URL al finalizar el despliegue en ECS -->
-- **URL Documentación Scalar:** Pendiente de conexión final <!-- Reemplazar URL /scalar de ECS -->
-
-<!-- Insertar capturas del despliegue final en AWS Amplify, Amazon ECS, PostgreSQL y GitHub Pages -->
+- **URL Backend API (Railway):** https://flotix-platform-production.up.railway.app
+- **URL Documentación Scalar:** https://flotix-platform-production.up.railway.app/scalar
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 

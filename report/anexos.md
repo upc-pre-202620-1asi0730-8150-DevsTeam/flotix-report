@@ -7,7 +7,7 @@
 | AV1     | Presentación de la propuesta de negocio, Lean UX Process y primera versión del Landing Page de Flotix | https://n9.cl/j329g |
 | TB1     | Entrega del Sprint 2                                                                                  | https://acortar.link/ktqpQo |
 | AV2     | Entrega del Sprint 3                                                                                  | https://acortar.link/aWBVLc |
-<!-- Agregar fila de TB2 cuando se publique el video de exposición final -->
+| TB2     | Entrega del Sprint 4                                                                                  | |
 
 
 ## Anexo B. Repositorios del Proyecto
@@ -27,7 +27,6 @@
 | Deployment de la Landing Page en GitHub Pages      | https://upc-pre-202620-1asi0730-8150-devsteam.github.io/flotix-website/ |
 | Deployment de la Web Application (AWS Amplify)     | https://main.d2ugxmfadmfqab.amplifyapp.com |
 | Deployment de Flotix Platform (Backend) con Scalar | https://flotix-platform-production.up.railway.app/scalar |
-<!-- Actualizar enlace de Backend con la URL final de Amazon ECS al completar la conexión -->
 
 
 ## Anexo D. Diseño
@@ -40,10 +39,10 @@
 
 | Descripción             | Enlace                       |
 |-------------------------|------------------------------|
-| Video de about the team | https://youtu.be/fcqzHAoZHaU |
+| Video de about the team |  |
 
 ## Anexo F. About The Product
 
 | Descripción                | Enlace |
 |----------------------------|---|
-| Video de About the Product | https://gly.lat/r/N0xWXS |
+| Video de About the Product | https://www.youtube.com/watch?v=UyDdCkMqcuc&t=0s |

@@ -1072,4 +1072,11 @@ Durante el Sprint 4, el equipo Developer Team incorporó a dos nuevos integrante
 | Olivares Lao, Gustavo Alonso | — | — | Dominio y servicios de `Iam`, funciones PL/pgSQL y sembrado de 90 días de historial (`20` commits) |
 | Ramirez Rodriguez, Mauricio Joao | — | — | — |
 
-<!-- Insertar capturas de GitHub Insights de flotix-platform, flotix-webapp y flotix-website -->
+> ![Commits por integrante en flotix-platform](../assets/images/s4-insights-platform.png)
+> *GitHub Insights: contribuciones en `flotix-platform`*
+
+> ![Commits por integrante en flotix-webapp](../assets/images/s4-insights-webapp.png)
+> *GitHub Insights: contribuciones en `flotix-webapp`*
+
+> ![Commits por integrante en flotix-website](../assets/images/s4-insights-website.png)
+> *GitHub Insights: contribuciones en `flotix-website`*

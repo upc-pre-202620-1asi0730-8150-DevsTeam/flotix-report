@@ -49,3 +49,14 @@ Durante la elaboración de la entrega AV2, Jaime Forcelledo, Gonzalo Alexander s
 > **Figura 3.** Analíticos de commits del repositorio del informe en AV2.
 >
 > ![Analíticos de commits del repositorio del informe en AV2](../assets/images/commit_av2_report.png)
+
+## TB2 – Release Review (Semana 15)
+
+Durante la entrega final (TB2), el equipo trabajó sobre la rama `feature/sprint-4` siguiendo GitFlow y Conventional Commits para estandarizar la maquetación tipográfica del documento, automatizar la exportación a PDF mediante Pandoc, WeasyPrint y GitHub Actions, e incorporar toda la documentación correspondiente al Sprint 4 y al cierre del ciclo de vida del proyecto.
+
+| Integrantes | Actividades realizadas en el informe |
+|---|---|
+| Jaramillo Mayta, Jhon Jordy | Estandarizó la jerarquía de encabezados, pies de figura y tablas en los Capítulos I al V; implementó el pipeline declarativo de compilación a PDF (`build.yaml`, `report.css`, filtro Lua `pagebreak-and-tables.lua` y workflow en GitHub Actions); incorporó `EP10` en User Stories y Product Backlog; y completó la documentación técnica de las secciones 5.1, 5.2.4 (commits, OpenAPI, despliegue y colaboración), Student Outcome, Conclusiones, Registro de Versiones y la presente sección para TB2. |
+| Jaime Forcelledo, Gonzalo Alexander | Elaboró la planificación inicial del Sprint 4 (Sprint Planning 4, matriz LACX y Sprint Backlog 4), registró las evidencias preliminares del tablero Trello y de Scalar, y coordinó la revisión e integración del informe hacia las ramas `develop` y `main`. |
+
+<!-- Insertar captura de GitHub Insights del repositorio flotix-report para TB2 (usar formato de cita con pie en cursiva sin numerar como Figura 4 para mantener intacta la numeración de los Capítulos II al IV) -->

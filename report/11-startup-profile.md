@@ -4,7 +4,7 @@
 
 ### 1.1.1. Descripción de la Startup
 
-Nuestro startup, denominada "Developer Team", surge con el objetivo de resolver la falta de digitalización y visibilidad en la gestión de flotas de transporte en el Perú, un problema que afecta tanto a empresas de transporte de carga y pasajeros como a operadores de taxi.
+Nuestro startup, denominada "Developer Team", surge con el objetivo de resolver la falta de digitalización y visibilidad en la gestión de flotas de transporte en el Perú, un problema que afecta tanto a dueños de transporte de carga y conductores.
 
 Actualmente, la mayoría de estos actores administra sus vehículos mediante hojas de cálculo, cuadernos de control físico o coordinación telefónica, lo que genera desconocimiento del estado real de la flota, gasto excesivo de combustible, mantenimientos correctivos costosos (en lugar de preventivos) y una experiencia de viaje poco confiable para el pasajero final.
 

@@ -4,7 +4,7 @@
 
 Para iniciar el modelado de la arquitectura de FLOTIX, el equipo realizó una sesión de Big Picture Event Storming centrada en el proceso actual del negocio, sin la plataforma. El objetivo fue explorar cómo se gestionan hoy las flotas de transporte, identificando los eventos significativos que ocurren durante la operación diaria, el control de combustible y kilometraje, las incidencias y el mantenimiento, cuando se depende de hojas de cálculo, cuadernos físicos, llamadas telefónicas y mensajería instantánea.
 
-Se utilizó una narrativa cronológica para representar los eventos del negocio y entender la interacción entre los actores involucrados: el dueño o administrador, el conductor, el taller mecánico y el pasajero. El propósito no fue definir detalles técnicos, sino obtener una visión general del dominio, identificar los puntos críticos del proceso actual y establecer un lenguaje común (Ubiquitous Language) entre los integrantes del equipo.
+Se utilizó una narrativa cronológica para representar los eventos del negocio y entender la interacción entre los actores involucrados: el dueño o administrador, el conductor y el taller mecánico. El propósito no fue definir detalles técnicos, sino obtener una visión general del dominio, identificar los puntos críticos del proceso actual y establecer un lenguaje común (Ubiquitous Language) entre los integrantes del equipo.
 
 
 

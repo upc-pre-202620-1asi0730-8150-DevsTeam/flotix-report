@@ -733,7 +733,8 @@ El Sprint 4 tiene como objetivo cerrar el ciclo de vida del producto integrando 
 > ![Tablero Trello del Sprint 4: tareas en In Process](../assets/images/sprint_4_1.png)
 > *Tablero Trello del Sprint 4: tareas en In Process*
 
-<!-- Insertar captura final del tablero Trello con las 15 tareas en Done (ej. ../assets/images/sprint_4_2.png) -->
+> ![Tablero Trello del Sprint 4: tareas en Done](../assets/images/sprint_4_2.png)
+> *Tablero Trello del Sprint 4: tareas en Done*
 
 **Sprint #:** Sprint 4
 

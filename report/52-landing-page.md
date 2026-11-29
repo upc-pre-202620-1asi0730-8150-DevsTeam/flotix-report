@@ -723,7 +723,7 @@ En esta sección se define la matriz de liderazgo y colaboración (LACX) del Spr
 | Olivares Lao, Gustavo Alonso | GeGuMaGu25 |             L             |                  C                   |                     C                     |                     C                     |
 #### 5.2.4.3. Sprint Backlog 4
 
-El Sprint 4 tiene como objetivo cerrar el ciclo de vida del producto integrando Google Login como servicio externo junto con el bounded context `Identity, Profiles & Security` (`EP10`), eliminando la dependencia residual de `localStorage` en usuarios/conductores/talleres, aplicando las mejoras de usabilidad obtenidas en las entrevistas de validación (`5.3`) y publicando la versión final de la solución. La gestión de tareas se realiza en Trello con las columnas To-do / In-Process / To-Review / Done.
+El Sprint 4 tiene como objetivo cerrar el ciclo de vida del producto integrando Google Login como servicio externo junto con los bounded contexts `Iam` y `Profiles` (`EP10`), eliminando la dependencia residual de `localStorage` en usuarios y sesiones, aislando los datos operativos por propietario autenticado (`ownerId`), incorporando el monitoreo GPS sobre mapa interactivo y las mejoras de usabilidad obtenidas en las entrevistas de validación (`5.3`), y desplegando la versión final en la nube. La gestión de tareas se realiza en Trello con las columnas To-do / In-Process / To-Review / Done.
 
 **URL del Board:** https://trello.com/invite/b/6b05eb0c697409d9e9cf81d3/ATTI2efdae52b0d148a5549638a060e4009aA093B97E/developer-team-sprint-backlog-4
 
@@ -733,32 +733,264 @@ El Sprint 4 tiene como objetivo cerrar el ciclo de vida del producto integrando 
 > ![Tablero Trello del Sprint 4: tareas en In Process](../assets/images/sprint_4_1.png)
 > *Tablero Trello del Sprint 4: tareas en In Process*
 
+<!-- Insertar captura final del tablero Trello con las 15 tareas en Done (ej. ../assets/images/sprint_4_2.png) -->
+
 **Sprint #:** Sprint 4
 
-| Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To |  Status  |
-|---|---|---|---|---|:---:|---|:--------:|
-| TS32 | Implementar autenticación con Google y emisión de JWT vía API | TASK01 | Bounded Context IAM y migración de usuarios | Creación del bounded context `Iam` en `flotix-platform`, incluyendo la entidad `User`, los roles Owner, Driver y Mechanic, los campos de licencia, empresa, taller e identificador de Google, además de la migración mediante EF Core en PostgreSQL. | 6 | Gustavo Alonso Olivares Lao |   Done   |
-| TS32 | Implementar autenticación con Google y emisión de JWT vía API | TASK02 | Validación de Google ID Token y emisión de JWT | Implementación del endpoint `POST /api/v1/auth/google`, validación del token de Google y emisión de JWT con los claims correspondientes al rol del usuario. | 6 | Gustavo Alonso Olivares Lao |  Done   |
-| TS33 | Implementar autorización por roles y consulta de usuarios vía API | TASK03 | Protección de endpoints y consulta de usuarios por rol | Configuración del middleware JWT y políticas de autorización por roles, además del endpoint `GET /api/v1/users?role=` para consultar conductores y talleres afiliados. | 5 | Gustavo Alonso Olivares Lao |   Done   |
-| US55 | Iniciar sesión con Google | TASK04 | Integración de Google Sign-In en el frontend | Configuración del proveedor de autenticación de Google en `flotix-webapp`, habilitación de las rutas `/login` y `/register` e incorporación del interceptor `Authorization: Bearer` en `http-client.js`. | 5 | Maria Luisa Munayco Apolaya |  To-do   |
-| US56 | Configurar rol y perfil de usuario | TASK05 | Flujo de primer acceso, roles y cierre de sesión | Integración de `register.vue` y `session.store.js` con el API de IAM, validación de licencia y fecha de expiración para conductores, implementación de guards de navegación por rol y eliminación de `LocalStorageUserRepository`. | 5 | Jhon Jordy Jaramillo Mayta |   Done   |
-| TS07 | Implementar consulta y búsqueda de conductores vía API | TASK06 | Integración de conductores y talleres desde API | Conexión de `drivers-list.vue` y `workshops-list.view.vue` con los usuarios reales del API, reemplazando los datos locales estáticos y actualizando los datos de ejemplo. | 4 | Joaquin Andre Lechuga Aguilar |   Done   |
-| TS24 | Implementar catálogo de dispositivos IoT vía API | TASK07 | Endpoint e integración del catálogo IoT | Implementación de `GET /api/v1/iot-catalog` en `flotix-platform`, exponiendo el catálogo de dispositivos IoT y sus precios, e integración con `commerce-store.view.vue`. | 3 | Joaquin Andre Lechuga Aguilar |   Done   |
-| TS21 / TS22 / TS23 | Alertas y notificaciones en tiempo real | TASK08 | Suscripción SignalR y notificaciones del navegador | Conexión del frontend al hub SignalR `/hubs/notifications` e incorporación de Web Notifications API para alertas de exceso de velocidad y consumo anómalo. | 5 | Jhon Jordy Jaramillo Mayta |   Done   |
-| US15 | Aprobar o rechazar presupuesto | TASK09 | Confirmación de cotización y estado del presupuesto | Incorporación de `ConfirmDialog` para confirmar la aprobación o rechazo de presupuestos, mostrando vehículo y monto, además de actualizar la etiqueta de estado a "Presupuesto por aprobar". | 3 | Jhon Jordy Jaramillo Mayta |   Done   |
-| US05 | Asignar conductor a vehículo | TASK10 | Asignación de vehículos desde la vista de conductores | Incorporación de una acción directa en `drivers-list.vue` para asignar o cambiar el vehículo de un conductor sin acceder a la edición individual del vehículo. | 3 | Maria Luisa Munayco Apolaya |   Done   |
-| US13 | Enviar solicitud de mantenimiento | TASK11 | Datos técnicos del vehículo en solicitudes | Visualización de placa, tipo de vehículo y kilometraje actual en las tarjetas y detalles de las solicitudes de mantenimiento. | 3 | Gonzalo Alexander Jaime Forcelledo |  Done  |
-| TS31 | Documentar el RESTful API con OpenAPI | TASK12 | Actualización de OpenAPI / Scalar | Registro de los endpoints del contexto IAM y del catálogo IoT mediante `LocalizedOpenApiAssembler`, verificación de ejemplos de request/response y documentación de las rutas reales disponibles en Scalar. | 3 | Gonzalo Alexander Jaime Forcelledo |   Done   |
-| US49 / US51 | Videos finales y visibilidad móvil en Landing Page | TASK13 | Actualización final de `flotix-website` | Incorporación de las versiones finales de los videos *About the Product* y *About the Team*, además de destacar la compatibilidad móvil de la plataforma. | 3 | Maria Luisa Munayco Apolaya |   Done   |
-| General | Constraint técnico de pruebas y limpieza | TASK14 | Pruebas unitarias, integración y limpieza | Creación del proyecto de pruebas para `flotix-platform`, cobertura de reglas de dominio y endpoints principales, y eliminación de archivos residuales sin uso en el frontend. | 5 |Gonzalo Alexander Jaime Forcelledo|  Done   |
-| General | Constraint técnico de despliegue TB2 | TASK15 | Despliegue final y configuración OAuth | Configuración de credenciales OAuth de Google, orígenes autorizados de Netlify, variables de entorno en Railway/Netlify, verificación de migraciones en Neon y validación End-to-End del release final. | 3 | Gonzalo Alexander Jaime Forcelledo |  Done   |
+| Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
+|---|---|---|---|---|:---:|---|:---:|
+| TS32 | Implementar autenticación con Google y emisión de JWT vía API | TASK01 | Bounded Contexts IAM y Profiles en PostgreSQL | Creación de los bounded contexts `Iam` y `Profiles` en `flotix-platform`, incluyendo agregados auditables `User` y `Profile`, roles Owner, Driver y Mechanic, planes de suscripción y migraciones mediante EF Core en PostgreSQL. | 6 | Gustavo Alonso Olivares Lao | Done |
+| TS32 | Implementar autenticación con Google y emisión de JWT vía API | TASK02 | Validación de Google ID Token y emisión de JWT | Implementación de los endpoints `POST /api/v1/tokens` y `POST /api/v1/tokens/google`, verificación OpenID Connect del token de Google y emisión de JWT con vinculación de cuenta y `ownerId`. | 6 | Gustavo Alonso Olivares Lao | Done |
+| TS33 | Implementar autorización por roles y consulta de usuarios vía API | TASK03 | Middleware de autorización y consulta de cuentas y perfiles | Configuración del middleware Bearer JWT, atributos `[Authorize]` / `[AllowAnonymous]` y exposición de los endpoints `GET /api/v1/users` y `GET /api/v1/profiles` para resolver usuarios y perfiles por rol. | 5 | Gustavo Alonso Olivares Lao | Done |
+| US55 | Iniciar sesión con Google | TASK04 | Integración de Google Sign-In en el frontend | Integración de Google Identity Services en `flotix-webapp` (`google-auth.service.js`), vistas `/login` y `/register` con selección de rol/plan e interceptor `Authorization: Bearer` en `http-client.js`. | 5 | Maria Luisa Munayco Apolaya | Done |
+| US56 | Configurar rol y perfil de usuario | TASK05 | Flujo de primer acceso, roles, aislamiento por dueño y cierre de sesión | Integración de `register.vue` y `session.store.js` con el API de IAM y Profiles, validación de campos por rol, aislamiento de flota por `ownerId`, guards de rutas privadas y eliminación del selector demo de roles. | 5 | Jhon Jordy Jaramillo Mayta | Done |
+| TS07 | Implementar consulta y búsqueda de conductores vía API | TASK06 | Poblado automático de flota e historial operativo por cuenta | Incorporación de funciones PL/pgSQL y `IDemoDataSeeder` para aprovisionar conductores, vehículos y 90 días de historial operativo al registrar nuevas cuentas en la base de datos. | 4 | Joaquin Andre Lechuga Aguilar | Done |
+| TS24 | Implementar catálogo de dispositivos IoT vía API | TASK07 | Checkout de hardware IoT y vinculación de dispositivos | Incorporación del diálogo de compra de hardware en `iot-commerce`, integración con `/api/v1/iot-orders` y aprovisionamiento de dispositivos vinculables en el módulo de monitoreo. | 3 | Joaquin Andre Lechuga Aguilar | Done |
+| TS21 / TS22 / TS23 | Alertas y notificaciones en tiempo real | TASK08 | Mapa interactivo Leaflet y telemetría SignalR en tiempo real | Reemplazo del radar estático por mapa interactivo Leaflet con rutas viales de Lima, gestión del estado SignalR (`/hubs/monitoring` y `/hubs/notifications`) y alertas en tiempo real. | 5 | Jhon Jordy Jaramillo Mayta | Done |
+| US15 | Aprobar o rechazar presupuesto | TASK09 | Confirmación de cotización y estado del presupuesto | Incorporación de confirmación explícita para aprobar o rechazar presupuestos mostrando vehículo y monto estimado, junto con textos claros de estado pendientes de aprobación. | 3 | Jhon Jordy Jaramillo Mayta | Done |
+| US05 | Asignar conductor a vehículo | TASK10 | Refinamiento de formularios por rol y recuperación de acceso | Incorporación de validaciones específicas de licencia y plan de suscripción en el registro, modales legales bilingües y pantalla de recuperación de contraseña. | 3 | Maria Luisa Munayco Apolaya | Done |
+| US13 | Enviar solicitud de mantenimiento | TASK11 | Enlaces directos de planes entre Landing Page y registro | Conexión de las tarjetas de planes (`Starter`, `Growth`, `Fleet`) del Landing Page con `/register?plan=` en la Web Application para precargar la suscripción del propietario. | 3 | Gonzalo Alexander Jaime Forcelledo | Done |
+| TS31 | Documentar el RESTful API con OpenAPI | TASK12 | Actualización de OpenAPI / Scalar | Registro y documentación en inglés de los nuevos endpoints de `Iam` (`Tokens` y `Users`) y `Profiles` en Scalar, incluyendo esquemas de solicitud, códigos HTTP y respuestas tipadas. | 3 | Gonzalo Alexander Jaime Forcelledo | Done |
+| US49 / US51 | Videos finales y visibilidad móvil en Landing Page | TASK13 | Actualización final de `flotix-website` | Actualización de la sección del equipo con los seis integrantes, incrustación del reproductor del video *About the Product* y redirección de los llamados a la acción hacia AWS Amplify. | 3 | Maria Luisa Munayco Apolaya | Done |
+| General | Constraint técnico de calidad y auditoría | TASK14 | Entidades auditables, Dockerización y depuración de repositorios | Incorporación de auditoría en los nueve bounded contexts, ajuste de `Dockerfile` y `docker-compose`, y eliminación de archivos residuales y configuraciones locales en frontend y backend. | 5 | Gonzalo Alexander Jaime Forcelledo | Done |
+| General | Constraint técnico de despliegue TB2 | TASK15 | Despliegue final en la nube y configuración OAuth | Publicación del frontend en AWS Amplify, configuración de contenedor Docker para Amazon ECS, variables de entorno (`DATABASE_URL`, `TOKEN_SECRET`, `GOOGLE_CLIENT_ID`) y verificación con GitHub Pages. | 3 | Gonzalo Alexander Jaime Forcelledo | Done |
+
 #### 5.2.4.4. Development Evidence for Sprint Review
 
-En esta sección se registrarán los commits integrados durante el Sprint 4 en los repositorios de la solución (`flotix-platform`, `flotix-webapp` y `flotix-website`).
+En este Sprint se completó la versión final del ecosistema Flotix en sus tres repositorios de producto (`flotix-platform`, `flotix-webapp` y `flotix-website`). En el backend (`flotix-platform`, ASP.NET Core sobre .NET 10 y PostgreSQL) se implementaron los bounded contexts `Iam` (hash BCrypt, emisión y validación de JWT Bearer, verificación OpenID Connect de Google ID Tokens) y `Profiles` (perfiles por rol Owner, Driver y Mechanic con planes de suscripción), se estandarizaron las entidades auditables en todos los módulos y se incorporaron funciones PL/pgSQL para aprovisionar tres meses de historial operativo por cuenta. En el frontend (`flotix-webapp`, Vue 3 + PrimeVue + Pinia) se reemplazó el acceso simulado por autenticación real contra el API y Google Identity Services, se aislaron los recursos por `ownerId`, y se incorporaron el mapa interactivo Leaflet con telemetría SignalR y el flujo de compra en la tienda IoT. En `flotix-website` se actualizó el carrusel del equipo, se incrustó el video *About the Product* y se conectaron los planes de suscripción con el despliegue en AWS Amplify. Siguiendo GitFlow y Conventional Commits, entre el 24 y el 28 de noviembre de 2026 se registraron **202 commits de trabajo** y **46 Pull Requests** integrados en los tres repositorios.
+
+**Repositorios:**
+- **Web Services:** https://github.com/upc-pre-202620-1asi0730-8150-DevsTeam/flotix-platform
+- **Web Application:** https://github.com/upc-pre-202620-1asi0730-8150-DevsTeam/flotix-webapp
+- **Landing Page:** https://github.com/upc-pre-202620-1asi0730-8150-DevsTeam/flotix-website
+
+**Ramas creadas**
+
+| Branch | Responsable | Fecha del primer commit | Fecha de integración | Pull Request | Commits |
+|---|---|:---:|:---:|:---:|:---:|
+| `flotix-platform: feature/update-shared` | Gonzalo Jaime Forcelledo | 2026-11-24 | 2026-11-25 | #32 | 4 |
+| `flotix-platform: feature/iam` | Gustavo Olivares Lao, Joaquín Lechuga Aguilar | 2026-11-25 | 2026-11-25 | merge directo, #31 | 22 |
+| `flotix-platform: feature/profiles` | Jhon Jaramillo Mayta, Maria Luisa Munayco | 2026-11-25 | 2026-11-25, 2026-11-26 | #33, #35 | 27 |
+| `flotix-platform: feat-integration` | Joaquín Lechuga Aguilar | 2026-11-25 | 2026-11-25 | #34 | 17 |
+| `flotix-platform: feature/seed-demo-data-on-sign-up` | Gonzalo Jaime Forcelledo | 2026-11-26 | 2026-11-26 | #36 | 1 |
+| `flotix-platform: feature/update-file` | Gonzalo Jaime Forcelledo | 2026-11-26 | 2026-11-26 | #37, #38 | 2 |
+| `flotix-platform: feature/registration-plan-links` | Gonzalo Jaime Forcelledo | 2026-11-26 | 2026-11-26 | #39 | 1 |
+| `flotix-platform: feature/update-file-all` | Gonzalo Jaime Forcelledo | 2026-11-26 | 2026-11-26 | #41, #43, #45, #47, #49, #51 | 6 |
+| `flotix-platform: feature/seed-demo-data-history` | Gustavo Olivares Lao | 2026-11-27 | 2026-11-27 | #53 | 8 |
+| `flotix-platform: feat/google-sign-in` | Joaquín Lechuga Aguilar | 2026-11-28 | 2026-11-28 | #55 | 8 |
+| `flotix-webapp: feature/sign-in` | Maria Luisa Munayco Apolaya | 2026-11-25 | 2026-11-26, 2026-11-27 | #32, #35 | 87 |
+| `flotix-webapp: feature/registration-plan-links` | Gonzalo Jaime Forcelledo | 2026-11-26 | 2026-11-26 | #33 | 2 |
+| `flotix-webapp: feature/iot-commerce-and-tracking` | Jhon Jaramillo Mayta | 2026-11-27 | 2026-11-27 | #36 | 7 |
+| `flotix-webapp: feat/google-sign-in` | Joaquín Lechuga Aguilar | 2026-11-28 | 2026-11-28 | #38 | 4 |
+| `flotix-website: feature/update-section` | Gonzalo Jaime Forcelledo | 2026-11-25 | 2026-11-25 al 2026-11-27 | #28, #30, #32, #34 | 4 |
+| `flotix-website: feature/free-workshop-registration` | Maria Luisa Munayco Apolaya | 2026-11-27 | 2026-11-27, 2026-11-28 | #36, #38 | 2 |
+
+**Commits por repositorio**
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 |---|---|---:|---|---|:---:|
-| — | — | — | — | — | — |
+| flotix-platform | `feature/update-shared` | `2722f9c` | `feat(update-shared): update file extensions \|\|` | Actualiza extensiones compartidas de configuración del API. | 2026-11-24 |
+| flotix-platform | `feature/update-shared` | `5b66f46` | `feat(update-shared): aggregate errors \|\|` | Agrega definiciones base de errores en el kernel compartido. | 2026-11-24 |
+| flotix-platform | `feature/update-shared` | `d801992` | `feat(update-shared): aggregate common messages \|\|` | Incorpora recursos de mensajes comunes localizados. | 2026-11-24 |
+| flotix-platform | `feature/update-shared` | `5d12375` | `feat(update-shared): update and add kebabcase and string extensions \|\|` | Añade conversión a kebab-case para rutas REST. | 2026-11-24 |
+| flotix-platform | `feature/iam` | `73ac4c6` | `feat(iam): add UserId value object and base IamError model \|\|` | Define value object UserId y modelo base de error en IAM. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `4140172` | `feat(iam): add localized domain error resources and definitions \|\|` | Agrega catálogo localizado de errores de dominio para IAM. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `eae9aa0` | `feat(iam): add UserRegisteredEvent domain event \|\|` | Incorpora evento de dominio al registrar un usuario. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `b95a561` | `feat(iam): add SignIn and SignUp domain commands \|\|` | Define comandos de dominio SignIn y SignUp. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `4e23887` | `feat(iam): add user retrieval domain queries \|\|` | Agrega consultas de dominio para recuperación de usuarios. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `0eeb77a` | `feat(iam): add User and UserAudit domain aggregates \|\|` | Implementa agregados User y UserAudit en el dominio IAM. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `c667ce8` | `feat(iam): add IUserRepository domain interface \|\|` | Define contrato de repositorio IUserRepository. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `6eebb34` | `feat(iam): add outbound service interfaces for hashing and tokens \|\|` | Declara interfaces de servicios externos de hash y tokens. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `539b7ca` | `feat(iam): add IUserCommandService and IUserQueryService interfaces \|\|` | Define interfaces de servicios de comandos y consultas IAM. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `aa24c49` | `feat(iam): implement UserQueryService for user retrieval \|\|` | Implementa servicio de consultas de usuarios IAM. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `00609b8` | `feat(iam): implement UserCommandService for sign-in and sign-up \|\|` | Implementa servicio de comandos para registro e inicio de sesión. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `2ac6517` | `feat(iam): add IamContextFacade for cross-context communication \|\|` | Expone fachada ACL IamContextFacade entre contextos. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `4e17870` | `feat(iam): add BCrypt Hasing Service and dependency BCrypt.Net-Next \|\|` | Integra servicio de hash BCrypt para contraseñas. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `a3045d2` | `feat(iam): add Token Settings and Service \|\|` | Implementa configuración y servicio emisor de tokens JWT. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `dcda919` | `feat(iam): add Request Authorization Middleawre \|\|` | Agrega middleware de autorización por token Bearer en solicitudes. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `e7378a0` | `feat(iam): add Authorize and Anonymous attributes \|\|` | Define atributos Authorize y AllowAnonymous personalizados. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `5c463bc` | `feat(iam): add Model Builder Extension for IAM bc \|\|` | Configura mapeo Entity Framework Core del esquema IAM. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `65f5429` | `feat(iam): add dependencies Microsoft.IdentityModel.JsonWebTokens and Microsoft.AspNetCore.Authentication.JwtBearer \|\|` | Añade paquetes NuGet de autenticación JWT Bearer. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `da214f4` | `feat(profiles): add ModelBuilderExtensions for profiles persistence \|\|` | Configura mapeo de persistencia para el contexto Profiles. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `420c156` | `feat(profiles): add ProfileRepository implementation \|\|` | Implementa repositorio ProfileRepository con EF Core. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `8c432b0` | `feat(profiles): add IProfilesContextFacade interface \|\|` | Define interfaz ACL IProfilesContextFacade. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `5bb11fb` | `feat(profiles): add REST request and response resources \|\|` | Agrega recursos REST de solicitud y respuesta de perfiles. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `cdb08cb` | `feat(iam): add interface Context Facade anti corruption layer \|\|` | Incorpora capa anticorrupción en interfaces del contexto IAM. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `75a5fa1` | `feat(iam): add intface resources \|\|` | Agrega recursos DTO para endpoints de autenticación y usuarios. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `2014cad` | `feat(iam): add interface assemblers \|\|` | Implementa ensambladores de recursos y comandos en IAM. | 2026-11-25 |
+| flotix-platform | `feature/iam` | `38cb23c` | `feat(iam): add Tokens and Users rest controllers \|\|` | Expone controladores REST TokensController y UsersController. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `b37c855` | `feat(profiles): add REST assemblers and action result transforms \|\|` | Implementa ensambladores REST y manejo de resultados en Profiles. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `d694c53` | `feat(profiles): add ProfilesController REST endpoints \|\|` | Expone endpoints REST en ProfilesController documentados en OpenAPI. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `3dfd818` | `feat(integration): update .csproj added Cortex.Mediator and dotnenv.net \|\|` | Agrega dependencias Cortex.Mediator y carga de variables .env. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `708bb18` | `feat(integration): add Commerce auditable entities \|\|` | Incorpora auditoría automática en entidades de Commerce. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `defcdef` | `feat(integration): add Fleet auditable entities \|\|` | Incorpora auditoría automática en entidades de Fleet. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `5c07cf8` | `feat(integration): add Fuel auditable entities \|\|` | Incorpora auditoría automática en entidades de Fuel. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `44a0ffa` | `feat(integration): add Incidents auditable entities \|\|` | Incorpora auditoría automática en entidades de Incidents. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `4cb1f84` | `feat(integration): add Maintenance auditable entities \|\|` | Incorpora auditoría automática en entidades de Maintenance. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `0ee006e` | `feat(integration): add Monitoring auditable entities \|\|` | Incorpora auditoría automática en entidades de Monitoring. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `4240c81` | `feat(integration): add Notifications auditable entities \|\|` | Incorpora auditoría automática en entidades de Notifications. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `6c6da19` | `feat(integration): updated Iam auditable persistency \|\|` | Actualiza persistencia auditable del contexto IAM. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `24542fb` | `feat(integration): add Result pattern \|\|` | Unifica patrón Result en el kernel compartido. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `7a122a4` | `feat(integration): add find by id async method for auditable entities \|\|` | Añade búsqueda asíncrona por identificador en repositorio base. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `116a38a` | `feat(integration): delete mockup profiles on DbContext and changed with IAM implementation \|\|` | Reemplaza perfiles simulados en DbContext por entidades IAM reales. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `c595ed3` | `feat(integration): add facade for dependency injection and enviroment var consumption \|\|` | Centraliza registro de inyección de dependencias y variables de entorno. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `6d7aa8c` | `feat(integration): change program.cs dependency injection, env vars and iam implementation \|\|` | Integra servicios IAM, CORS y configuración en Program.cs. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `fd7a9ef` | `feat(integration): add Analytics auditable entities \|\|` | Incorpora auditoría automática en entidades de Analytics. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `fa0218f` | `feat(integration): update Migrations version \|\|` | Actualiza migraciones de base de datos con el esquema IAM. | 2026-11-25 |
+| flotix-platform | `feat-integration` | `0a65ee1` | `feat(integration): add docker compose file \|\|` | Agrega archivo docker-compose para ejecución local con contenedores. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `81117ab` | `feat(profiles): add profiles context facade \|\|` | Implementa fachada ProfilesContextFacade en la capa de aplicación. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `a0ab193` | `feat(profiles): add iprofile command service \|\|` | Define interfaz IProfileCommandService para comandos de perfiles. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `c5bdf44` | `feat(profiles): add profile command service \|\|` | Implementa servicio de comandos para creación de perfiles y planes. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `6e5c4c9` | `feat(profiles): add profile created event handler \|\|` | Agrega manejador de evento de dominio al crear un perfil. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `1aaf360` | `feat(profiles): add user registered event handler \|\|` | Vincula evento de registro de usuario con el contexto Profiles. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `da92bed` | `feat(profiles): add profile query service \|\|` | Implementa servicio de consultas de perfiles por ID y correo. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `24b95b2` | `feat(profiles): add iprofile query service \|\|` | Define interfaz IProfileQueryService. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `101c6f5` | `feat(profiles): add profile \|\|` | Implementa agregado Profile con rol y datos de suscripción. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `d2ed2bf` | `feat(profiles): add profile audit \|\|` | Agrega entidad de auditoría ProfileAudit. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `01e8bda` | `feat(profiles): add create profile command \|\|` | Define comando CreateProfileCommand con validaciones. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `cf05848` | `feat(profiles): add profile errors \|\|` | Agrega catálogo de errores de validación de perfiles. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `8e5399f` | `feat(profiles): add profile created event \|\|` | Define evento de dominio ProfileCreatedEvent. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `f428f19` | `feat(profiles): add profiles error \|\|` | Define modelo tipado ProfileError. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `54f85c0` | `feat(profiles): add get all profiles query \|\|` | Agrega consulta GetAllProfilesQuery. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `72deb95` | `feat(profiles): add get profile by email query \|\|` | Agrega consulta GetProfileByEmailQuery. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `0bd9da0` | `feat(profiles): add get profile by id query \|\|` | Agrega consulta GetProfileByIdQuery. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `e98640b` | `feat(profiles): add email address \|\|` | Implementa value object EmailAddress con validación de formato. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `f5648b5` | `feat(profiles): add eprofile role \|\|` | Define enumeración EProfileRole para Owner, Driver y Mechanic. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `42db1ef` | `feat(profiles): add person name \|\|` | Implementa value object PersonName para nombres y apellidos. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `8a9ef33` | `feat(profiles): add profile id \|\|` | Implementa value object ProfileId. | 2026-11-25 |
+| flotix-platform | `feature/profiles` | `d52ecd0` | `feat(profiles): add iprofile repository \|\|` | Define contrato de repositorio IProfileRepository. | 2026-11-25 |
+| flotix-platform | `feature/seed-demo-data-on-sign-up` | `9107f78` | `feat(seed-demo-data-on-sign-up): add PL/pgSQL functions that generate a demo fleet per user \|\|` | Agrega funciones PL/pgSQL para generar flota inicial por cuenta. | 2026-11-26 |
+| flotix-platform | `feature/update-file` | `04bc039` | `feat(update-file): delete files that do not belong in the folder \|\|` | Elimina archivos residuales fuera de la carpeta del proyecto API. | 2026-11-26 |
+| flotix-platform | `feature/update-file` | `c4de135` | `feat(update-file): delete README.md \|\|` | Limpia archivo README duplicado en la raíz secundaria. | 2026-11-26 |
+| flotix-platform | `feature/registration-plan-links` | `1390931` | `feat(registration-plan-links): file updates for user registration \|\|` | Actualiza recursos de registro con campos de plan y tarjeta. | 2026-11-26 |
+| flotix-platform | `feature/update-file-all` | `753755e` | `feat(update-file-all): update file errors \|\|` | Corrige referencias de recursos de error entre contextos. | 2026-11-26 |
+| flotix-platform | `feature/update-file-all` | `7e73d06` | `fix: remove duplicated sln and nested files, point Dockerfile to csproj \|\|` | Elimina solución duplicada y apunta el Dockerfile al csproj. | 2026-11-26 |
+| flotix-platform | `feature/update-file-all` | `ca1a249` | `fix: restore Program.cs and clean csproj \|\|` | Restaura Program.cs y depura referencias del archivo csproj. | 2026-11-26 |
+| flotix-platform | `feature/update-file-all` | `2a9ffb7` | `fix: profiles migration snapshot and ignore pending model warning \|\|` | Actualiza snapshot de migración de Profiles en EF Core. | 2026-11-26 |
+| flotix-platform | `feature/update-file-all` | `9732369` | `fix: register Profiles services in DI \|\|` | Registra repositorios y servicios de Profiles en el contenedor DI. | 2026-11-26 |
+| flotix-platform | `feature/update-file-all` | `82acb4c` | `fix: add audit columns to profiles \|\|` | Agrega columnas de auditoría faltantes en la tabla de perfiles. | 2026-11-26 |
+| flotix-platform | `feature/seed-demo-data-history` | `cfdc82a` | `feat(demo-data): add PL/pgSQL functions that generate 3 months of demo history` | Agrega funciones PL/pgSQL embebidas para poblar 90 días de historial demo por cuenta. | 2026-11-27 |
+| flotix-platform | `feature/seed-demo-data-history` | `574905a` | `feat(demo-data): add PL/pgSQL functions that generate 3 months of demo history` | Registra filas demo en public.demo_data_rows para limpieza aislada sin afectar datos reales. | 2026-11-27 |
+| flotix-platform | `feature/seed-demo-data-history` | `95420d8` | `feat(demo-data): add migration that installs the functions and seeds existing accounts` | Añade migración que instala funciones SQL y puebla cuentas existentes al iniciar. | 2026-11-27 |
+| flotix-platform | `feature/seed-demo-data-history` | `9766538` | `feat(demo-data): add demo data seeder service and settings` | Implementa servicio IDemoDataSeeder, opciones DemoData y derivación determinista de ownerId. | 2026-11-27 |
+| flotix-platform | `feature/seed-demo-data-history` | `b46ebf1` | `feat(iam): generate demo data for new accounts on sign-up` | Ejecuta generación automática de flota demo al registrar nuevas cuentas en IAM. | 2026-11-27 |
+| flotix-platform | `feature/seed-demo-data-history` | `8cfb142` | `feat(iam): expose ownerId in user and token resources` | Expone UUID ownerId en UserResource y AuthenticatedUserResource para filtrar recursos. | 2026-11-27 |
+| flotix-platform | `feature/seed-demo-data-history` | `97d75bf` | `chore(demo-data): update backfill and clear helper scripts \|\|` | Actualiza scripts auxiliares de carga y limpieza de datos de demostración. | 2026-11-27 |
+| flotix-platform | `feature/seed-demo-data-history` | `dc6ccc8` | `docs: document demo data with 3 months of history \|\|` | Documenta la generación automática de historial de tres meses en README. | 2026-11-27 |
+| flotix-platform | `feat/google-sign-in` | `0191377` | `feat(google-sign-in): add Sign In command and error handling \|\|` | Agrega comando inicial de inicio de sesión con Google y manejo de errores. | 2026-11-28 |
+| flotix-platform | `feat/google-sign-in` | `4bfa708` | `feat(google-sign-in): add Sign In command and errors \|\|` | Refina comando SignInWithGoogleCommand y códigos de error asociados. | 2026-11-28 |
+| flotix-platform | `feat/google-sign-in` | `53ecb34` | `feat(google-sign-in): add google origin tokens \|\|` | Incorpora verificador de ID Token de Google mediante OpenID Connect. | 2026-11-28 |
+| flotix-platform | `feat/google-sign-in` | `3b0b901` | `feat(google-sign-in): add sign in controller and assemblys \|\|` | Expone endpoint POST /api/v1/tokens/google y ensambladores REST. | 2026-11-28 |
+| flotix-platform | `feat/google-sign-in` | `1eba000` | `feat(google-sign-in): add sign in commands \|\|` | Integra flujo de vinculación o alta automática de usuario Google en IAM. | 2026-11-28 |
+| flotix-platform | `feat/google-sign-in` | `1a98bc5` | `feat(google-sign-in): change Program.cs to get google client id \|\|` | Configura lectura de GOOGLE_CLIENT_ID desde variables de entorno en Program.cs. | 2026-11-28 |
+| flotix-platform | `feat/google-sign-in` | `c8e92da` | `feat(google-sign-in): add auth google clientId in enviroments \|\|` | Agrega sección Authentication:Google:ClientId en archivos appsettings. | 2026-11-28 |
+| flotix-platform | `feat/google-sign-in` | `0acb83d` | `feat(google-sign-in): add auth google error handlers \|\|` | Incorpora traducción de errores de autenticación con Google (400 y 503). | 2026-11-28 |
+| flotix-webapp | `feature/sign-in` | `c2c2964` | `feat(auth): add local demo sign-in and registration \|\|` | Agrega flujo base de inicio de sesión y registro local. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `6d5ee71` | `feat(auth): expose local auth actions in session store \|\|` | Expone acciones de autenticación en el store de sesión Pinia. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `478af7a` | `feat(auth): add bilingual sign-in copy \|\|` | Incorpora textos bilingües (EN/ES) para la vista de inicio de sesión. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `79ca7df` | `feat(auth): add Google demo account picker \|\|` | Agrega selector preliminar de cuenta Google para pruebas de interfaz. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `b4c642e` | `feat(auth): connect sign-in screen to demo session \|\|` | Conecta el formulario de inicio de sesión con el store de sesión. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `f9c1ee6` | `feat(auth): clarify local demo credentials \|\|` | Aclara mensajes informativos sobre credenciales de prueba. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `7d6c29d` | `feat(auth): add local registration and Google preview \|\|` | Incorpora vista de registro y flujo preliminar con Google. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `e2515f8` | `feat(auth): complete bilingual registration copy \|\|` | Completa traducciones bilingües del formulario de registro. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `cd4e1af` | `feat(auth): prefill email from Google demo flow \|\|` | Autocompleta correo electrónico al provenir del flujo de Google. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `0d1badf` | `feat(auth): route app entry through sign-in \|\|` | Redirige el ingreso principal de la aplicación hacia /login. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `6abe458` | `fix(auth): load role translations in register form \|\|` | Corrige carga de traducciones de roles en el formulario de registro. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `6a4d653` | `fix(auth): remove duplicate registration labels \|\|` | Elimina etiquetas duplicadas en los campos de registro. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `6e834d3` | `docs(auth): clarify local preview authentication \|\|` | Documenta el modo de vista previa local de autenticación. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `35e8b69` | `docs(auth): describe preview session store \|\|` | Describe el comportamiento del store de sesión en modo vista previa. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `31287e1` | `docs(auth): clarify local profile storage \|\|` | Documenta el almacenamiento temporal de perfiles en desarrollo. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `cedb00c` | `docs(auth): clarify demo session storage \|\|` | Aclara la persistencia de sesión en el entorno de demostración. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `24a845c` | `fix(auth): mark Google signup preview route \|\|` | Identifica la ruta de registro asociada al flujo preliminar de Google. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `9d05b13` | `fix(auth): skip password fields for Google preview \|\|` | Omite campos de contraseña cuando el registro proviene de Google. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `a8cd20a` | `feat(auth): add prototype brand lockup \|\|` | Agrega logotipo compuesto oficial para la cabecera de autenticación. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `817ede0` | `feat(auth): add prototype mobile brand mark \|\|` | Incorpora isotipo adaptable para dispositivos móviles en autenticación. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `c372e28` | `feat(auth): add prototype fleet hero image \|\|` | Añade imagen hero de flota en el panel lateral de autenticación. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `0fa0dd8` | `feat(auth): add shared prototype auth shell \|\|` | Implementa componente compartido auth-shell para login y registro. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `08b8460` | `feat(auth): match Google account picker prototype \|\|` | Alinea diseño del selector de cuenta Google con el prototipo Figma. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `7e07c71` | `feat(auth): match sign-in prototype layout \|\|` | Alinea maquetación de la vista /login con el prototipo UX/UI. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `ce49294` | `feat(auth): match sign-up prototype layout \|\|` | Alinea maquetación de la vista /register con el prototipo UX/UI. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `578c413` | `feat(auth): add prototype bilingual copy \|\|` | Actualiza textos bilingües conforme a la guía de estilo. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `e0493fd` | `fix(auth): accept prototype demo credentials \|\|` | Valida credenciales de demostración alineadas con el prototipo. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `aa7d687` | `fix(auth): escape email placeholders in translations \|\|` | Escapa marcadores de correo electrónico en cadenas de vue-i18n. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `b054ce5` | `feat(auth): add legal document modal \|\|` | Crea cuadro de diálogo modal para documentos legales. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `7ab746b` | `feat(auth): add bilingual legal document content \|\|` | Agrega contenido bilingüe de Términos y Política de Privacidad. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `c218453` | `feat(auth): open terms and privacy modals \|\|` | Conecta enlaces legales del formulario con sus cuadros modales. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `8f261f3` | `feat(auth): clear local session on sign-out \|\|` | Limpia el almacenamiento de sesión al cerrar sesión. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `78d6e89` | `feat(auth): add session sign-out action \|\|` | Agrega acción signOut en el store central de sesión. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `d735e5b` | `feat(auth): protect app routes after sign-out \|\|` | Protege rutas privadas mediante guard de navegación tras cerrar sesión. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `0d186bc` | `feat(auth): translate sign-out action \|\|` | Traduce la acción de cierre de sesión en inglés y español. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `338fa75` | `feat(auth): add sign-out control to sidebar \|\|` | Incorpora botón de cierre de sesión en la barra lateral. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `0f9a0f9` | `style(auth): polish sidebar sign-out control \|\|` | Ajusta estilos visuales del control de salida en el sidebar. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `84aa69d` | `refactor(auth): replace demo authentication with provider contract \|\|` | Reemplaza autenticación simulada por un contrato desacoplado de proveedor. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `448d034` | `fix(auth): remove demo credentials from sign-in view \|\|` | Retira credenciales fijas de demostración en la vista /login. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `ba0cb8f` | `refactor(auth): expose future profile provider actions \|\|` | Expone operaciones de consulta y creación de perfil en el contrato. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `ebea3cc` | `fix(auth): await provider authentication actions \|\|` | Maneja de forma asíncrona las respuestas del proveedor de identidad. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `5d924f2` | `refactor(auth): version provider session storage \|\|` | Versiona la clave de almacenamiento de sesión en el navegador. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `38c2391` | `fix(auth): remove demo identity flow from registration \|\|` | Elimina el flujo simulado de identidad en la vista de registro. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `ec65c92` | `fix(auth): explain unavailable authentication in both locales \|\|` | Muestra mensaje localizado cuando el servicio de autenticación no responde. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `00daa3c` | `refactor(auth): remove simulated Google account picker \|\|` | Retira el selector simulado de cuentas Google del código productivo. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `888063f` | `fix(api): remove hardcoded local API host \|\|` | Elimina URL local fija en el cliente HTTP en favor de VITE_API_BASE_URL. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `443f261` | `feat(auth): allow configuring an identity provider \|\|` | Permite seleccionar el proveedor de identidad por configuración. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `1578124` | `style(auth): simplify session store comment \|\|` | Simplifica comentarios internos en session.store.js. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `de225eb` | `feat(auth): add local preview provider \|\|` | Implementa proveedor local de respaldo aislado para entorno dev. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `6bd7911` | `feat(auth): gate local preview behind development config \|\|` | Restringe el proveedor de vista previa exclusivamente a desarrollo. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `dfd7378` | `feat(auth): expose local preview session action \|\|` | Expone acción controlada de vista previa local en desarrollo. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `cf12dcd` | `feat(auth): add local panel preview entry \|\|` | Agrega acceso opcional de vista previa cuando VITE_AUTH_PREVIEW está activo. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `a42669a` | `feat(auth): localize preview mode guidance \|\|` | Traduce avisos del modo de desarrollo en ambos idiomas. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `24b6721` | `feat(platform): allow preview without API connection \|\|` | Permite previsualizar el panel en local sin requerir backend activo. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `b18c75d` | `docs(config): document local preview toggle \|\|` | Documenta la variable VITE_AUTH_PREVIEW para desarrollo local. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `265ff04` | `chore(config): ignore local preview cache \|\|` | Excluye archivos de caché local en .gitignore. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `8b8b7cd` | `chore: remove environment example file \|\|` | Retira archivo .env.example obsoleto del repositorio. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `6239525` | `chore: ignore environment example file \|\|` | Actualiza reglas de .gitignore para archivos de entorno. | 2026-11-25 |
+| flotix-webapp | `feature/sign-in` | `d288502` | `feat(auth): configure API authentication provider \|\|` | Configura el proveedor HTTP real contra los endpoints del API. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `ae0cf60` | `feat(auth): add API authentication provider \|\|` | Implementa ApiAuthenticationProvider consumiendo /tokens, /users y /profiles. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `86950aa` | `feat(auth): pass remember session preference \|\|` | Soporta preferencia de recordar sesión al autenticar usuario. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `a21fc1a` | `feat(auth): wire login to API session \|\|` | Conecta la vista /login con la sesión autenticada del API. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `ab7f2d3` | `feat(auth): show signup fields by role \|\|` | Muestra campos dinámicos en registro según el rol elegido. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `74bbfa9` | `feat(auth): add profile lookup error message \|\|` | Agrega mensaje localizado cuando una cuenta no posee perfil asociado. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `f4d7b0b` | `feat(auth): attach session token to API requests \|\|` | Adjunta encabezado Authorization: Bearer <token> en http-client.js. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `a5f5c6b` | `feat(auth): support persistent and temporary sessions \|\|` | Distingue persistencia en localStorage o sessionStorage según preferencia. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `15683d2` | `feat(auth): require role-specific signup fields \|\|` | Valida campos obligatorios específicos de cada rol en el registro. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `6c9548f` | `feat(auth): add role signup examples and validation copy \|\|` | Añade ejemplos de formato y textos de ayuda por rol en registro. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `c2d5497` | `fix(auth): align driver license signup fields \|\|` | Alinea campos de número y vencimiento de licencia para conductores. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `3a8e47b` | `fix(auth): shorten driver license field label \|\|` | Ajusta etiqueta compacta en el campo de licencia de conducir. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `d1d0db4` | `feat(auth): fall back to local development accounts \|\|` | Gestiona respaldo controlado de cuentas en entorno local. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `2bae99a` | `feat(auth): persist local development credentials \|\|` | Sincroniza credenciales locales únicamente en modo desarrollo. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `2aa6fdf` | `feat(auth): explain local development sign-in \|\|` | Aclara textos de ayuda en inicio de sesión de desarrollo. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `df2f4cb` | `feat(auth): validate local registration passwords \|\|` | Valida longitud y confirmación de contraseña en el registro. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `adceea6` | `feat(auth): explain local account storage \|\|` | Documenta el alcance del almacenamiento de sesión en el cliente. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `b645d7b` | `style(content): clear localDevelopmentNotice text \|\|` | Limpia avisos de desarrollo de los textos visibles en producción. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `64eef28` | `feat(i18n): force default locale to English \|\|` | Establece inglés (en) como idioma por defecto de la aplicación. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `539e3e5` | `fix(login): remove local development notice \|\|` | Retira aviso de entorno local en la pantalla de inicio de sesión. | 2026-11-26 |
+| flotix-webapp | `feature/sign-in` | `14bbb3c` | `fix(register): remove local development notice \|\|` | Retira aviso de entorno local en la pantalla de registro. | 2026-11-26 |
+| flotix-webapp | `feature/registration-plan-links` | `69fc66e` | `feat(registration-plan-links): file updates for user registration \|\|` | Lee parámetro ?plan= en /register para precargar el plan elegido en Landing. | 2026-11-26 |
+| flotix-webapp | `feature/registration-plan-links` | `1ef8aa7` | `feat(registration-plan-links): remove .env \|\|` | Elimina archivo .env versionado por seguridad. | 2026-11-26 |
+| flotix-webapp | `feature/iot-commerce-and-tracking` | `950e403` | `feat(tracking): add road-snapped Lima routes telemetry simulator \|\|` | Implementa simulador de telemetría GPS sobre rutas viales reales de Lima. | 2026-11-27 |
+| flotix-webapp | `feature/iot-commerce-and-tracking` | `f6035bb` | `feat(tracking): manage SignalR status and telemetry loop in store \|\|` | Gestiona conexión SignalR y ciclo de telemetría en tiempo real en el store. | 2026-11-27 |
+| flotix-webapp | `feature/iot-commerce-and-tracking` | `a965766` | `feat(tracking): replace radar with Leaflet map and link-device modal \|\|` | Reemplaza radar estático por mapa interactivo Leaflet y modal de vinculación IoT. | 2026-11-27 |
+| flotix-webapp | `feature/iot-commerce-and-tracking` | `8db7b3c` | `feat(commerce): add hardware checkout dialog and store-level fulfillment \|\|` | Agrega diálogo de compra de hardware IoT y aprovisionamiento automático. | 2026-11-27 |
+| flotix-webapp | `feature/sign-in` | `19bab88` | `feat(auth): add optional password reset operations \|\|` | Incorpora operaciones de restablecimiento de contraseña en autenticación. | 2026-11-27 |
+| flotix-webapp | `feature/sign-in` | `f10276d` | `refactor(auth): remove unused role switching \|\|` | Elimina lógica residual de cambio manual de rol sin sesión. | 2026-11-27 |
+| flotix-webapp | `feature/sign-in` | `ea31028` | `feat(auth): link recovery and use theme-aware title color \|\|` | Enlaza recuperación de contraseña y adapta contraste del título al tema. | 2026-11-27 |
+| flotix-webapp | `feature/sign-in` | `044b765` | `feat(auth): support plan and free role registration \|\|` | Habilita registro con plan para Dueño y registro gratuito para Conductor/Mecánica. | 2026-11-27 |
+| flotix-webapp | `feature/sign-in` | `3eb05f4` | `fix(dashboard): remove view-as role switcher \|\|` | Elimina selector demo "ver como rol" de la cabecera del dashboard. | 2026-11-27 |
+| flotix-webapp | `feature/sign-in` | `df1a98f` | `feat(auth): add password recovery routes \|\|` | Registra rutas públicas para recuperación de contraseña en Vue Router. | 2026-11-27 |
+| flotix-webapp | `feature/sign-in` | `1bcf5b3` | `feat(i18n): add plan and recovery messages \|\|` | Agrega traducciones EN/ES para planes de suscripción y recuperación. | 2026-11-27 |
+| flotix-webapp | `feature/sign-in` | `39c9743` | `feat(auth): add password recovery screen \|\|` | Implementa vista interactiva de recuperación de contraseña. | 2026-11-27 |
+| flotix-webapp | `feature/iot-commerce-and-tracking` | `fb7270f` | `feat(i18n): add en/es messages for IoT checkout and live tracking \|\|` | Agrega mensajes EN/ES para checkout IoT y monitoreo GPS en vivo. | 2026-11-27 |
+| flotix-webapp | `feature/iot-commerce-and-tracking` | `1b89c65` | `fix(auth): persist ownerId UUID and use it in business payloads \|\|` | Persiste UUID ownerId de la sesión y lo envía en las operaciones al API. | 2026-11-27 |
+| flotix-webapp | `feature/iot-commerce-and-tracking` | `8d15ca8` | `fix(fleet): scope fleet and module data to authenticated owner \|\|` | Aísla vehículos y registros operativos según el ownerId autenticado. | 2026-11-27 |
+| flotix-webapp | `feat/google-sign-in` | `5f79ff1` | `feat(google-sign-in): add views for google sign in \|\|` | Incorpora botón oficial Google Identity Services y paso de selección de rol/plan. | 2026-11-28 |
+| flotix-webapp | `feat/google-sign-in` | `81f1f59` | `feat(google-sign-in): change user authentication for google case \|\|` | Extiende caso de uso de autenticación para soportar inicio con Google. | 2026-11-28 |
+| flotix-webapp | `feat/google-sign-in` | `48441b0` | `feat(google-sign-in): add user auth service and handlers \|\|` | Implementa google-auth.service.js e integración con POST /api/v1/tokens/google. | 2026-11-28 |
+| flotix-webapp | `feat/google-sign-in` | `130eed0` | `feat(google-sign-in): added localization for google sign in \|\|` | Añade textos localizados EN/ES para el flujo de acceso con Google. | 2026-11-28 |
+| flotix-website | `feature/update-section` | `8d4707c` | `feat(update-section): update section of team \|\|` | Actualiza integrantes y tarjetas en la sección About the Team. | 2026-11-25 |
+| flotix-website | `feature/update-section` | `04e36e8` | `feat(update-section): update style of section of team \|\|` | Refina estilos responsivos y carrusel de la sección del equipo. | 2026-11-25 |
+| flotix-website | `feature/update-section` | `02fd04c` | `feat(update-section): plans and pricing links \|\|` | Conecta botones de planes y precios con /register?plan= en la Web App. | 2026-11-26 |
+| flotix-website | `feature/update-section` | `e11fe45` | `feat(update-section): open plan links in new tab and move Mauricio to last in team carousel \|\|` | Abre enlaces de planes en nueva pestaña y reordena el carrusel del equipo. | 2026-11-27 |
+| flotix-website | `feature/free-workshop-registration` | `990cb0b` | `feat(landing): embed About the Product video \|\|` | Incrusta el reproductor del video About the Product en el Landing Page. | 2026-11-27 |
+| flotix-website | `feature/free-workshop-registration` | `95a19e9` | `fix(landing): point app links to Amplify \|\|` | Actualiza enlaces de acceso y registro hacia el despliegue en AWS Amplify. | 2026-11-28 |
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 

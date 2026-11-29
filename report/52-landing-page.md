@@ -1070,7 +1070,6 @@ Durante el Sprint 4, el equipo Developer Team incorporó a dos nuevos integrante
 | Lechuga Aguilar, Joaquin Andre | — | Botón, servicio OIDC, vistas y localización de Google Sign-In (`4` commits) | Infraestructura JWT/BCrypt, `Tokens`/`Users` REST, auditoría transversal y Google Sign-In (`35` commits) |
 | Munayco Apolaya, Maria Luisa | Incrustación de video del producto y redirección a AWS Amplify (`2` commits) | Vistas de login/registro/recuperación, proveedor API, sesión JWT, guards y textos legales (`87` commits) | Dominio, comandos, consultas, eventos y fachada del contexto `Profiles` (`21` commits) |
 | Olivares Lao, Gustavo Alonso | — | — | Dominio y servicios de `Iam`, funciones PL/pgSQL y sembrado de 90 días de historial (`20` commits) |
-| Ramirez Rodriguez, Mauricio Joao | — | — | — |
 
 > ![Commits por integrante en flotix-platform](../assets/images/s4-insights-platform.png)
 > *GitHub Insights: contribuciones en `flotix-platform`*

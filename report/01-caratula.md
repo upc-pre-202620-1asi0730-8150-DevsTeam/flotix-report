@@ -30,7 +30,6 @@ Proyecto
 | u202221619 | Lechuga Aguilar, Joaquín Andre |
 | u20231c995 | Munayco Apolaya, Maria Luisa |
 | u202216448 | Olivares Lao, Gustavo Alonso |
-| u202218235 | Ramirez Rodriguez, Mauricio Joao |
 
 **Período 202620**
 

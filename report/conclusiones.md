@@ -51,22 +51,14 @@ Frente a los Assumptions e Hypothesis Statements del proceso Lean UX, las valida
 
 ## Video About-the-Team
 
-El video *About-the-Team* inicia con la presentación de **Flotix** correspondiente al Sprint 3 y continúa con los testimonios ante cámara de los cuatro integrantes de **Developer Team** que ejecutaron las entregas AV1, TB1 y AV2. En sus intervenciones individuales, Mauricio, Joaquín, Gonzalo y Gustavo exponen sus aportes en el descubrimiento del negocio, User Stories, diseño UX/UI, desarrollo frontend en Vue y backend en C# bajo Domain-Driven Design (bounded contexts, endpoints y telemetría con SignalR), destacando el trabajo colaborativo, el liderazgo compartido y el cumplimiento del *ABET Student Outcome 5*.
+El video *About-the-Team* inicia con la presentación de **Flotix** correspondiente al Sprint 4 y continúa con los testimonios ante cámara de los cuatro integrantes de **Developer Team** que ejecutaron las entregas AV1, TB1 y AV2, TB2. En sus intervenciones individuales, Maria, Jhon, Joaquín, Gonzalo y Gustavo exponen sus aportes en el descubrimiento del negocio, User Stories, diseño UX/UI, desarrollo frontend en Vue y backend en C# bajo Domain-Driven Design (bounded contexts, endpoints y telemetría con SignalR), destacando el trabajo colaborativo, el liderazgo compartido y el cumplimiento del *ABET Student Outcome 5*.
 
-- **URL del video:** https://youtu.be/fcqzHAoZHaU
-- **Duración (timing):** `00:04:56`
-
-| Inicio (`hh:mm:ss`) | Sección / Secuencia de contenido |
-|---|---|
-| `00:00:00` | Portada inicial de **Flotix** (*ABOUT THE TEAM – SPRINT 3*) |
-| `00:00:05` | Testimonio individual — Ramirez Rodriguez, Mauricio Joao: needfinding, Big Picture EventStorming, backend de *Fuel* e *Incidents* y cumplimiento de 5.c.1 y 5.c.2 |
-| `00:01:20` | Testimonio individual — Lechuga Aguilar, Joaquín Andre: liderazgo proactivo, decisiones de arquitectura backend, diseño de endpoints y colaboración en equipo |
-| `00:02:29` | Testimonio individual — Jaime Forcelledo, Gonzalo Alexander: coordinación como *team leader*, repaso de los tres sprints y aprendizajes en User Stories, EventStorming, GitFlow, Vue, C# y consumo de endpoints |
-| `00:03:54` | Testimonio individual — Olivares Lao, Gustavo Alonso: User Stories, Product Backlog, diseño UX/UI e implementación de monitoreo con SignalR, alertas y tienda IoT bajo DDD |
+- **URL del video:** https://youtu.be/lTzAHxCmI_o
+- **Duración (timing):** `00:05:43`
 
 > **Figura 68.** Presentación del equipo Developer Team asociada a la sección About-the-Team.
 >
-> ![Presentación del equipo Developer Team asociada a la sección About-the-Team](../assets/images/about-the-team-landing.png)
+> ![Presentación del equipo Developer Team asociada a la sección About-the-Team](../assets/images/about-the-team.png)
 
 # Bibliografía
 

@@ -2,12 +2,12 @@
 
 ## Anexo A. Videos de Exposiciones
 
-| Entrega | Título                                                                                                | Enlace |
-|---------|-------------------------------------------------------------------------------------------------------|---|
-| AV1     | Presentación de la propuesta de negocio, Lean UX Process y primera versión del Landing Page de Flotix | https://n9.cl/j329g |
-| TB1     | Entrega del Sprint 2                                                                                  | https://acortar.link/ktqpQo |
-| AV2     | Entrega del Sprint 3                                                                                  | https://acortar.link/aWBVLc |
-| TB2     | Entrega del Sprint 4                                                                                  | |
+| Entrega | Título                                                                                                | Enlace                       |
+|---------|-------------------------------------------------------------------------------------------------------|------------------------------|
+| AV1     | Presentación de la propuesta de negocio, Lean UX Process y primera versión del Landing Page de Flotix | https://n9.cl/j329g          |
+| TB1     | Entrega del Sprint 2                                                                                  | https://acortar.link/ktqpQo  |
+| AV2     | Entrega del Sprint 3                                                                                  | https://acortar.link/aWBVLc  |
+| TB2     | Entrega del Sprint 4                                                                                  | https://acortar.link/s5day8  |
 
 
 ## Anexo B. Repositorios del Proyecto
@@ -39,7 +39,7 @@
 
 | Descripción             | Enlace                       |
 |-------------------------|------------------------------|
-| Video de about the team |  |
+| Video de about the team | https://youtu.be/lTzAHxCmI_o |
 
 ## Anexo F. About The Product
 

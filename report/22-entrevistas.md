@@ -50,7 +50,7 @@ El objetivo de las entrevistas es comprender las necesidades, problemas, frustra
 
 ### 2.2.2. Registro de entrevistas
 
-**Enlace general de entrevistas:** [Registro](https://n9.cl/i1lrrRegistro)
+**Enlace general de entrevistas:** https://n9.cl/i1lrr
 
 #### 1. Dueños de vehículos
 
@@ -61,7 +61,7 @@ El objetivo de las entrevistas es comprender las necesidades, problemas, frustra
 | **Edad**     | 35 años                                                                         |
 | **Distrito** | Cercado de Lima                                                                 |
 | **Duración** | 0:00 – 3:47 min                                                                 |
-| **Enlace**   | [Resumen — Karen Forcelledo](https://acortar.link/2KwRyy)                       |
+| **Enlace**   | https://acortar.link/2KwRyy                                                     |
 
 La entrevista de Karen Forcelledo, dueña de una flota de vehículos, señala que actualmente la gestión de sus unidades y la coordinación con los talleres mecánicos se realizan principalmente por WhatsApp, mientras que el control de gastos de combustible y el seguimiento del kilometraje se registran en Excel. El historial de los mantenimientos realizados no lo lleva ella directamente, sino que depende del registro que guarda el taller de confianza al que acude.
 
@@ -78,7 +78,7 @@ Ella considera muy útil disponer del historial completo de sus carros en una pl
 | **Edad**     | 51 años                                                                             |
 | **Distrito** | Bellavista                                                                          |
 | **Duración** | 3:48 – 9:03 min                                                                     |
-| **Enlace**   | [Resumen — Ronald Enrique Ramirez](https://acortar.link/q4bPMU)                     |
+| **Enlace**   | https://acortar.link/q4bPMU                                                         |
 
 La entrevista de Ronald, conductor, señala que actualmente el registro del combustible y el control del kilometraje se realizan de forma manual mediante recibos de grifos y la revisión directa del tablero. Para la comunicación de fallas e información de mantenimientos preventivos no utiliza aplicaciones especializadas, empleando únicamente WhatsApp, llamadas telefónicas o avisos presenciales en el taller.
 
@@ -97,7 +97,7 @@ Asimismo, destaca que el sistema de comunicación mejoraría si fuera más direc
 | **Edad**     | 27 años                                                                               |
 | **Distrito** | San Miguel                                                                            |
 | **Duración** | 9:04 – 19:34 min                                                                      |
-| **Enlace**   | [Resumen — Jorge Zambudio Alcántara](https://acortar.link/Mf0vo9)                     |
+| **Enlace**   | https://acortar.link/Mf0vo9                                                           |
 
 La entrevista de Jorge Zambudio Alcántara, mecánico automotriz, señala que actualmente la gestión de clientes y mantenimientos es principalmente manual, utilizando llamadas, WhatsApp, Word y calendarios.
 
@@ -113,9 +113,9 @@ Para Jorge, el principal problema operativo aparece cuando existe alta demanda d
 
 | Segmento                | Foto                                                            | Entrevistado(a)          | Edad | Distrito        | Duración         | Enlace                                   | Herramientas Actuales                                  | Principal Dolor                                                     |
 | ----------------------- | --------------------------------------------------------------- | ------------------------ | ---: | --------------- | ---------------- | ---------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------- |
-| **Dueños de vehículos** | ![Foto Karen Forcelledo](../assets/images/entrevista1.jpg) | Karen Forcelledo         |   35 | Cercado de Lima | 0:00 – 3:47 min  | [Ver Video](https://acortar.link/2KwRyy) | WhatsApp, Excel, registros en taller externo           | Gastos imprevistos por mantenimientos correctivos de emergencia     |
-| **Conductores**         | ![Foto Ronald Ramirez](../assets/images/entrevista2.jpg)     | Ronald Enrique Ramirez   |   51 | Bellavista      | 3:48 – 9:03 min  | [Ver Video](https://acortar.link/q4bPMU) | Recibos de grifo, tablero del auto, WhatsApp, llamadas | Demora de respuesta del administrador y falta de historial ordenado |
-| **Mecánicos**           | ![Foto Jorge Zambudio](../assets/images/entrevista3.jpg)     | Jorge Zambudio Alcántara |   27 | San Miguel      | 9:04 – 19:34 min | [Ver Video](https://acortar.link/Mf0vo9) | Llamadas, WhatsApp, Word, calendarios manuales         | Saturación por alta demanda y consulta difícil del historial        |
+| **Dueños de vehículos** | ![Foto Karen Forcelledo](../assets/images/entrevista1.jpg) | Karen Forcelledo         |   35 | Cercado de Lima | 0:00 – 3:47 min  | https://acortar.link/2KwRyy              | WhatsApp, Excel, registros en taller externo           | Gastos imprevistos por mantenimientos correctivos de emergencia     |
+| **Conductores**         | ![Foto Ronald Ramirez](../assets/images/entrevista2.jpg)     | Ronald Enrique Ramirez   |   51 | Bellavista      | 3:48 – 9:03 min  | https://acortar.link/q4bPMU              | Recibos de grifo, tablero del auto, WhatsApp, llamadas | Demora de respuesta del administrador y falta de historial ordenado |
+| **Mecánicos**           | ![Foto Jorge Zambudio](../assets/images/entrevista3.jpg)     | Jorge Zambudio Alcántara |   27 | San Miguel      | 9:04 – 19:34 min | https://acortar.link/Mf0vo9              | Llamadas, WhatsApp, Word, calendarios manuales         | Saturación por alta demanda y consulta difícil del historial        |
 
 ---
 

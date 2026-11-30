@@ -353,7 +353,7 @@ Al ser, por ahora, una SPA sin backend real, el despliegue del Sprint 2 se limit
 
 Se logró desplegar la primera versión completa de la Web Application de Flotix, cubriendo los 9 Bounded Contexts definidos en el Capítulo IV, navegable de extremo a extremo para los tres roles sobre datos de demostración.
 
-**URL Web Application:** *https://flotix-app-web.netlify.app/dashboard*
+**URL Web Application:** https://flotix-app-web.netlify.app/dashboard
 
 #### 5.2.2.8. Team Collaboration Insights during Sprint
 

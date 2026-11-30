@@ -36,7 +36,7 @@ Durante la elaboración de la entrega TB1, el equipo corrigió y mejoró los art
 
 > **Figura 2.** Analíticos de commits del repositorio del informe en TB1.
 >
-> ![Analíticos de commits del repositorio del informe en TB1](../assets/images/commit_tb2_report.png)
+> ![Analíticos de commits del repositorio del informe en TB1](../assets/images/commit_tb1_report.png)
 
 ## AV2 – Sprint Review (Semana 12)
 

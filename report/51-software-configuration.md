@@ -18,8 +18,8 @@ Con el objetivo de garantizar un desarrollo fluido, estandarizado y consistente 
 | Frontend Development (Web Application) | WebStorm / Visual Studio Code | Desarrollo de la aplicación web en Vue 3 + Vite con Pinia, Vue Router, PrimeVue (Material Design), Leaflet y `vue-i18n` |
 | Backend Development (Web Services) | JetBrains Rider / Visual Studio | Desarrollo del RESTful API en C# con ASP.NET Core sobre .NET 10, Entity Framework Core y SignalR |
 | Relational DBMS | PostgreSQL | Persistencia relacional organizada por esquemas lógicos correspondientes a cada bounded context |
-| API Documentation | OpenAPI 3.1 / Scalar | Documentación interactiva y prueba de endpoints REST en inglés por defecto |
-| Cloud & Container Deployment | Docker, GitHub Pages, AWS Amplify y Amazon ECS | Contenedorización del API y despliegue distribuido de los tres productos digitales |
+| API Documentation | OpenAPI 3.1 / Scalar | Documentación interactiva y prueba de endpoints REST bajo OpenAPI Specification 3.1 mediante Scalar, en inglés por defecto |
+| Cloud & Container Deployment | Docker, GitHub Pages, Netlify, AWS Amplify, Railway y Neon PostgreSQL | Contenedorización del API y despliegue distribuido de los tres productos digitales (conservando configuraciones previas y sumando el despliegue del frontend en AWS) |
 | Version Control | Git y GitHub | Alojamiento de repositorios aplicando GitFlow, Conventional Commits y Semantic Versioning |
 | Documentation | Markdown, Pandoc y WeasyPrint | Elaboración colaborativa del informe y compilación automatizada a PDF mediante GitHub Actions |
 
@@ -72,21 +72,26 @@ Para garantizar la legibilidad, mantenibilidad y calidad del código en todo el 
 
 ### 5.1.4. Software Deployment Configuration
 
-En esta sección se describe la configuración del despliegue de los tres productos digitales de la solución Flotix a partir de sus repositorios de código fuente.
+En esta sección se describe la configuración del despliegue de los tres productos digitales de la solución Flotix a partir de sus repositorios de código fuente, documentando tanto las configuraciones previas establecidas durante los Sprints 1 a 3 como la incorporación de AWS en el Sprint 4 (TB2).
 
-**Landing Page (`flotix-website` — GitHub Pages)**
+**Landing Page (`flotix-website` — GitHub Pages, Sprints 1–4)**
 
-1. Alojamiento del código estático en el repositorio público `flotix-website` con punto de entrada en `public/index.html`.
-2. Configuración del flujo de GitHub Pages sobre la rama `main`, generando publicación automática ante cada integración aprobada.
+1. Alojamiento del código estático en el repositorio público `flotix-website` con punto de entrada en `index.html`.
+2. Configuración del flujo de GitHub Pages sobre la rama `main` (directorio raíz `/root`), generando publicación automática ante cada integración aprobada en `https://upc-pre-202620-1asi0730-8150-devsteam.github.io/flotix-website/`.
 
-**Web Application (`flotix-webapp` — AWS Amplify Hosting)**
+**Web Application — Configuración previa (`flotix-webapp` — Netlify, Sprints 2–3)**
 
-1. Conexión del repositorio `flotix-webapp` (rama `main`) con AWS Amplify Hosting.
-2. Configuración del proceso de compilación con `npm ci`, `npm run build` y directorio de artefactos `dist`.
-3. Definición de variables de entorno de compilación (`VITE_API_BASE_URL` apuntando al servicio HTTPS del API y `VITE_GOOGLE_CLIENT_ID` para Google Identity Services).
+1. Conexión del repositorio `flotix-webapp` (rama `main`) en Netlify con comando de compilación `npm run build` y directorio de publicación `dist`.
+2. Configuración de redirección SPA (`/* /index.html 200`) y variable de entorno `VITE_API_BASE_URL` apuntando al servicio HTTPS del backend en Railway, publicada en `https://flotix-app-web.netlify.app`.
 
-**Web Services y Base de Datos (`flotix-platform` — Docker, Amazon ECS y PostgreSQL)**
+**Web Application — Configuración en AWS (`flotix-webapp` — AWS Amplify Hosting, Sprint 4 / TB2)**
+
+1. Conexión del repositorio público `flotix-webapp` (rama de producción `main`) con **AWS Amplify Hosting** (ID de aplicación `d2ugxmfadmfqab`) en la consola de AWS.
+2. Configuración del pipeline de compilación y publicación continua mediante `npm ci`, `npm run build` y directorio de artefactos `dist`.
+3. Definición de variables de entorno de compilación en Amplify Hosting (`VITE_API_BASE_URL` apuntando al servicio HTTPS del API en Railway, `VITE_GOOGLE_CLIENT_ID` para Google Identity Services y `VITE_PRIMEUI_LICENSE`), quedando publicada en `https://main.d2ugxmfadmfqab.amplifyapp.com`.
+
+**Web Services y Base de Datos (`flotix-platform` — Docker, Railway y Neon PostgreSQL, Sprints 3–4)**
 
 1. Construcción de la imagen de contenedor mediante el `Dockerfile` multi-etapa basado en `.NET 10 SDK` y `ASP.NET Core Runtime` exponiendo el puerto TCP `8080`.
-2. Despliegue de la imagen en Amazon ECS Express Mode configurando la ruta de verificación `/health/db` y las variables de entorno `DATABASE_URL`, `TOKEN_SECRET`, `GOOGLE_CLIENT_ID` y `Cors__Origins__0`.
-3. Ejecución automática de migraciones de Entity Framework Core sobre la instancia gestionada de PostgreSQL durante el arranque controlado del servicio.
+2. Despliegue continuo del contenedor desde la rama `main` en **Railway** configurando la ruta de verificación `/health/db` y las variables de entorno `DATABASE_URL` (conexión TLS hacia **Neon PostgreSQL**), `TOKEN_SECRET`, `GOOGLE_CLIENT_ID` y `Cors__Origins__0` (autorizando tanto el entorno previo en Netlify como el dominio productivo en AWS Amplify), expuesto en `https://flotix-platform-production.up.railway.app`.
+3. Ejecución automática de migraciones de Entity Framework Core sobre la instancia gestionada de PostgreSQL en Neon —organizada en esquemas lógicos independientes por *bounded context*— durante el arranque controlado del servicio.

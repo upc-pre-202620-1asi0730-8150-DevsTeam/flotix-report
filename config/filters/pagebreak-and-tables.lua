@@ -535,10 +535,10 @@ local function make_single_figure(caption_para, img, extra_class)
   return pandoc.Div({ cap_div, img_para }, pandoc.Attr("", classes))
 end
 
-local function figure_class_for_num(n)
+local function figure_class_for_num(n, src)
   -- Tall vertical figures (AR < 0.72) use explicit max-height profiles;
   -- all width-limited figures (AR >= 0.75) default to 100% full Portrait width (180mm)!
-  if n >= 4 and n <= 6 then return "figure-persona" end
+  if n >= 4 and n <= 6 and src and src:find("user%-persona") then return "figure-persona" end
   if n >= 10 and n <= 12 then return "figure-empathy" end
   if n == 16 then return "figure-impact-1" end
   if n == 19 then return "figure-palette" end
@@ -671,7 +671,7 @@ local function postprocess_blocks(doc)
       local fn = fig.num
 
       -- 1. USER PERSONAS (Figuras 4, 5, 6): 100% Portrait 1-column, ALL THREE at maximum 244mm full-page height!
-      if fn == 4 or fn == 5 or fn == 6 then
+      if (fn == 4 or fn == 5 or fn == 6) and fig.images[1] and fig.images[1].src:find("user%-persona") then
         local block_items = {}
         if #out > 0 and is_heading_matching(out[#out], "^user persona") then
           table.insert(block_items, table.remove(out))
@@ -766,10 +766,11 @@ local function postprocess_blocks(doc)
         goto continue
       end
 
-      -- 7. USER FLOW DIAGRAMS (Figura 25, 4 images): 100% Portrait 1-column, 1 Goal + HUGE diagram per page!
-      if fn == 25 and #fig.images == 4 then
+      -- 7. USER FLOW DIAGRAMS (Figura 25, 4+ images): 100% Portrait 1-column, 1 Goal + HUGE diagram per page!
+      if fn == 25 and #fig.images >= 4 then
+        local ng = #fig.images
         local goal_pairs = {}
-        for g = 1, 4 do
+        for g = 1, ng do
           if #out >= 2 and out[#out].t == "Para" and out[#out - 1].t == "Div" and out[#out - 1].classes:includes("lead-in") then
             local gtxt = pandoc.utils.stringify(out[#out - 1])
             if gtxt:match("^Goal%s+%d+") then
@@ -784,12 +785,12 @@ local function postprocess_blocks(doc)
           end
         end
 
-        if #goal_pairs == 4 then
+        if #goal_pairs == ng then
           -- Adjust stale word "anteriores." in interleaved caption to match 1-goal-per-page presentation
           local clean_cap = pandoc.walk_block(fig.caption_para, {
             Str = function(s)
               if s.text == "anteriores." then
-                return pandoc.Str("del rol Administrador.")
+                return pandoc.Str("para los roles Administrador, Mecánica y Conductor.")
               end
               return s
             end
@@ -802,7 +803,7 @@ local function postprocess_blocks(doc)
           }
           table.insert(out, pandoc.Div(p1, pandoc.Attr("", { "userflow-page-first" })))
 
-          for g = 2, 4 do
+          for g = 2, ng do
             local pg = {
               goal_pairs[g][1], goal_pairs[g][2],
               pandoc.Div({ pandoc.Para({ fig.images[g] }) }, pandoc.Attr("", { "userflow-item" })),
@@ -816,7 +817,7 @@ local function postprocess_blocks(doc)
             table.insert(out, gp[2])
           end
           table.insert(out, cap_div)
-          for idx = 1, 4 do
+          for idx = 1, ng do
             table.insert(out, pandoc.Div({ pandoc.Para({ fig.images[idx] }) }, pandoc.Attr("", { "userflow-item" })))
           end
         end
@@ -895,7 +896,7 @@ local function postprocess_blocks(doc)
       end
 
       -- 11. ALL OTHER STANDARD FIGURES (1–3, 13–15, 19–21, 27, 37–39, 42–68): 100% Portrait 1-column full size!
-      local cls = figure_class_for_num(fn)
+      local cls = figure_class_for_num(fn, fig.images[1] and fig.images[1].src)
       if #fig.images == 1 then
         table.insert(out, make_single_figure(fig.caption_para, fig.images[1], cls))
       else

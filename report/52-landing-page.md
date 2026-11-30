@@ -173,6 +173,13 @@ El despliegue del Landing Page de Flotix se realizó utilizando GitHub Pages, ap
 - Esto permite mantener la Landing Page sincronizada con los cambios del repositorio sin intervención manual adicional.
 
 
+> ![Repositorio flotix-website en la rama main](../assets/images/repositorio-landing-2.png)
+> *Repositorio público `flotix-website` publicado desde la rama `main`*
+
+> ![Configuración de despliegue en GitHub Pages](../assets/images/repositorio-landing-3.png)
+> *Configuración activa de GitHub Pages sobre `main / (root)` y URL publicada*
+
+
 **Resultado**
 
 
@@ -754,7 +761,7 @@ El Sprint 4 tiene como objetivo cerrar el ciclo de vida del producto integrando 
 | TS31 | Documentar el RESTful API con OpenAPI | TASK12 | Actualización de OpenAPI / Scalar | Registro y documentación en inglés de los nuevos endpoints de `Iam` (`Tokens` y `Users`) y `Profiles` en Scalar, incluyendo esquemas de solicitud, códigos HTTP y respuestas tipadas. | 3 | Gonzalo Alexander Jaime Forcelledo | Done |
 | US49 / US51 | Videos finales y visibilidad móvil en Landing Page | TASK13 | Actualización final de `flotix-website` | Actualización de la sección del equipo con los seis integrantes, incrustación del reproductor del video *About the Product* y redirección de los llamados a la acción hacia AWS Amplify. | 3 | Maria Luisa Munayco Apolaya | Done |
 | General | Constraint técnico de calidad y auditoría | TASK14 | Entidades auditables, Dockerización y depuración de repositorios | Incorporación de auditoría en los nueve bounded contexts, ajuste de `Dockerfile` y `docker-compose`, y eliminación de archivos residuales y configuraciones locales en frontend y backend. | 5 | Gonzalo Alexander Jaime Forcelledo | Done |
-| General | Constraint técnico de despliegue TB2 | TASK15 | Despliegue final en la nube y configuración OAuth | Publicación del frontend en AWS Amplify, configuración de contenedor Docker para Amazon ECS, variables de entorno (`DATABASE_URL`, `TOKEN_SECRET`, `GOOGLE_CLIENT_ID`) y verificación con GitHub Pages. | 3 | Gonzalo Alexander Jaime Forcelledo | Done |
+| General | Constraint técnico de despliegue TB2 | TASK15 | Despliegue final en la nube y configuración OAuth | Publicación del frontend en AWS Amplify, actualización del contenedor Docker y orígenes CORS en Railway, variables de entorno (`DATABASE_URL`, `TOKEN_SECRET`, `GOOGLE_CLIENT_ID`) y verificación con GitHub Pages. | 3 | Gonzalo Alexander Jaime Forcelledo | Done |
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 
@@ -997,19 +1004,32 @@ En este Sprint se completó la versión final del ecosistema Flotix en sus tres 
 
 En el Sprint 4 se consolidó la operación integral de extremo a extremo entre el Landing Page, la Web Application y el RESTful API. Los usuarios ahora se registran e inician sesión mediante credenciales propias o con su cuenta de Google (Google Identity Services), configuran su rol (`Owner`, `Driver` o `Mechanic`) y plan de suscripción al ingresar desde el Landing Page, y operan sobre una flota aislada por `ownerId` con datos persistidos en PostgreSQL. Asimismo, el módulo de monitoreo visualiza el desplazamiento en vivo sobre un mapa interactivo Leaflet alimentado por SignalR, la tienda IoT permite adquirir y vincular dispositivos desde un cuadro de diálogo de compra, y se eliminaron los selectores locales de demostración para garantizar el control de acceso real por rol.
 
-**Video de Demostración de Navegación (Versión Final TB2): https://www.youtube.com/watch?v=UyDdCkMqcuc
+**Video de Demostración de Navegación (Versión Final TB2):** https://www.youtube.com/watch?v=UyDdCkMqcuc
 
 **Screenshots de la Versión Final**
 
-<!-- Insertar capturas de Google Login, selección de rol/plan, mapa Leaflet con SignalR, tienda IoT y vistas operativas finales -->
+> ![Registro con botón de Google y plan Growth precargado](../assets/images/s4-webapp-google-auth.png)
+> *Registro en la Web Application (AWS Amplify) con botón de Google Identity Services y plan `Growth` precargado desde el Landing Page*
+
+> ![Selección de rol operativo y planes de suscripción](../assets/images/s4-webapp-role-plan.png)
+> *Paso de configuración de rol (`Fleet owner`, `Driver`, `Mechanic / Workshop`) y selección de plan de suscripción*
+
+> ![Dashboard operativo autenticado del Dueño](../assets/images/s4-webapp-dashboard.png)
+> *Dashboard operativo del Dueño autenticado con flota aislada por `ownerId`, alertas activas, mantenimientos pendientes y gráfico de gasto de combustible*
+
+> ![Monitoreo GPS en tiempo real con mapa Leaflet y SignalR](../assets/images/s4-webapp-tracking.png)
+> *Módulo de monitoreo en tiempo real sobre mapa interactivo Leaflet (Lima Metropolitana) conectado por SignalR (`Live`) con velocidades y coordenadas en vivo*
+
+> ![Tienda de hardware telemático IoT e historial de pedidos](../assets/images/s4-webapp-iot-store.png)
+> *Tienda de dispositivos IoT con catálogo de hardware telemático e historial persistente de pedidos*
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
-En este Sprint se amplió la especificación OpenAPI 3.1 expuesta mediante Scalar para documentar en inglés los nuevos bounded contexts `Iam` (*Available Authentication and Token endpoints* y *Available User endpoints*) y `Profiles` (*Available Profile Endpoints*). Cada endpoint incluye resumen descriptivo, validaciones de esquema mediante anotaciones de datos y tipado explícito de códigos de respuesta HTTP (`200`, `201`, `400`, `404`, `409` y `503`).
+En este Sprint se amplió la especificación OpenAPI 3.1 generada de forma nativa en ASP.NET Core sobre .NET 10 (`Microsoft.AspNetCore.OpenApi`) y expuesta interactivamente mediante **Scalar** para documentar en inglés los nuevos bounded contexts `Iam` (*Available Authentication and Token endpoints* y *Available User endpoints*) y `Profiles` (*Available Profile Endpoints*). Cada endpoint incluye resumen descriptivo, validaciones de esquema mediante anotaciones de datos y tipado explícito de códigos de respuesta HTTP (`200`, `201`, `400`, `404`, `409` y `503`).
 
 **Repositorio de Web Services:** https://github.com/upc-pre-202620-1asi0730-8150-DevsTeam/flotix-platform
 
-**Documentación Scalar desplegada:** https://flotix-platform-production.up.railway.app/scalar <!-- Actualizar con la URL final de Amazon ECS una vez conectado -->
+**Documentación Scalar desplegada:** https://flotix-platform-production.up.railway.app/scalar
 
 **Commits de documentación OpenAPI (Sprint 4):** `38cb23c`, `d694c53`, `dc6ccc8`, `3b0b901`
 
@@ -1022,40 +1042,50 @@ Todas las rutas parten de `{baseUrl}/api/v1`.
 | `/users` (TS33) | POST | `POST /api/v1/users` | Body: `username` (email), `password` | `201 Created` con `{"id": 3, "username": "driver@flotix.pe", "ownerId": "9a20..."}` y generación inicial de datos demo. `400` por datos inválidos; `409` si el correo ya existe. |
 | `/users/{id}` (TS33) | GET | `GET /api/v1/users/{id}` | Path: `id` (entero) | `200 OK` con el recurso `UserResource` (`id`, `username`, `ownerId`). `404` si el usuario no existe. |
 | `/users` (TS33) | GET | `GET /api/v1/users` | Header: `Authorization: Bearer <token>` | `200 OK` con el arreglo de cuentas registradas en IAM (`[{"id": 1, "username": "...", "ownerId": "..."}]`). |
-| `/profiles` (US56) | POST | `POST /api/v1/profiles` | Body: `firstName`, `lastName`, `email`, `role` (`Owner`, `Driver`, `Mechanic`), opcionales: `plan` (`Starter`, `Growth`, `Fleet`), `paymentCardLast4`, `paymentCardExpiry` | `201 Created` con `{"id": 1, "fullName": "Ana Soto", "email": "user@gmail.com", "role": "Owner", "plan": "Growth", "planPriceMonthly": 149.00}`. `400` si el formato es inválido; `409` si ya existe un perfil con ese correo. |
+| `/profiles` (US56) | POST | `POST /api/v1/profiles` | Body: `firstName`, `lastName`, `email`, `role` (`Owner`, `Driver`, `Mechanic`), opcionales: `plan` (`Starter`, `Growth`, `Fleet`), `paymentCardLast4`, `paymentCardExpiry` | `201 Created` con `{"id": 1, "fullName": "Ana Soto", "email": "user@gmail.com", "role": "Owner", "plan": "Growth", "planPriceMonthly": 349.00}`. `400` si el formato es inválido; `409` si ya existe un perfil con ese correo. |
 | `/profiles/{profileId}` (US56) | GET | `GET /api/v1/profiles/{profileId}` | Path: `profileId` (entero) | `200 OK` con el recurso `ProfileResource` correspondiente al identificador. `404` si no existe. |
 | `/profiles` (TS07, US56) | GET | `GET /api/v1/profiles` | Ninguno | `200 OK` con el listado completo de perfiles registrados, su rol operativo y detalle de suscripción activa. |
 
 **Capturas de la interacción con Scalar (Sprint 4)**
 
 > ![Scalar sprint 4](../assets/images/scalar_sprint_4.png)
-> *Scalar (Sprint 4)*
+> *Scalar (Sprint 4): documentación OpenAPI 3.1 general del servicio desplegado*
 
-<!-- Reemplazar/ampliar captura de Scalar apuntando al despliegue final en AWS ECS con prueba de /api/v1/tokens/google -->
+> ![Scalar: endpoint POST /api/v1/tokens/google y módulos IAM/Profiles](../assets/images/s4-scalar-google-auth.png)
+> *Scalar en Railway: detalle de `POST /api/v1/tokens/google` junto con los grupos `Available Profile Endpoints`, `Available Authentication and Token endpoints` y `Available User endpoints`*
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
-En este Sprint se migró el despliegue de la solución hacia infraestructura cloud en AWS para la entrega final (TB2), manteniendo el Landing Page en GitHub Pages e integrando la autenticación externa con Google Cloud Platform.
+En este Sprint se desplegó la Web Application (`flotix-webapp`) sobre **AWS Amplify Hosting** para la entrega final (TB2), integrándola con los Web Services contenerizados en **Railway** y **Neon PostgreSQL**, el Landing Page en **GitHub Pages** y la autenticación externa en **Google Cloud Platform**.
 
 **Infraestructura utilizada**
 
-- **Landing Page:** GitHub Pages (`flotix-website`).
-- **Web Application (Frontend):** AWS Amplify Hosting (`flotix-webapp`).
-- **Web Services (Backend):** Railway (`flotix-platform`, puerto `8080`).
-- **Base de datos relacional:** PostgreSQL en la nube con migraciones automáticas mediante Entity Framework Core.
+- **Landing Page:** GitHub Pages (`flotix-website`, publicación continua desde `main`).
+- **Web Application (Frontend):** AWS Amplify Hosting (`flotix-webapp`, ID de aplicación `d2ugxmfadmfqab`, rama de producción `main`).
+- **Web Services (Backend):** contenedor Docker desplegado en Railway (`flotix-platform`, puerto `8080`).
+- **Base de datos relacional:** PostgreSQL gestionado en Neon Console con esquemas por *bounded context* y migraciones automáticas mediante Entity Framework Core.
 - **Proveedor externo de identidad:** Google Cloud Console (OAuth 2.0 / Google Identity Services).
 
 1. **Contenedorización del API:** se ajustó el `Dockerfile` multi-etapa con el SDK e imagen runtime de .NET 10 exponiendo el puerto HTTP `8080` y la ruta de verificación `/health/db`.
-2. **Credenciales OAuth 2.0:** se configuró el cliente web en Google Cloud Console autorizando el dominio HTTPS publicado por AWS Amplify para la emisión de ID Tokens.
-3. **Despliegue de Web Services en Amazon ECS:** se publicó la imagen Docker del backend en ECS Express Mode configurando las variables de entorno de conexión (`DATABASE_URL`), firma JWT (`TOKEN_SECRET`), cliente Google (`GOOGLE_CLIENT_ID`) y orígenes permitidos en CORS (`Cors__Origins__0`).
-4. **Despliegue de Web Application en AWS Amplify:** se conectó la rama `main` de `flotix-webapp` en AWS Amplify Hosting definiendo `VITE_API_BASE_URL` y `VITE_GOOGLE_CLIENT_ID` en la fase de compilación de Vite (`npm ci && npm run build`, salida `dist`).
-5. **Actualización del Landing Page:** se actualizaron los botones de acceso, registro y selección de planes en `flotix-website` para redirigir hacia el dominio productivo de AWS Amplify, publicándose automáticamente vía GitHub Pages.
-6. **Verificación integral:** se comprobó la conectividad entre el Landing Page, la aplicación en AWS Amplify, los endpoints protegidos y públicos en Scalar y la persistencia en PostgreSQL.
+2. **Credenciales OAuth 2.0:** se configuró el cliente web en Google Cloud Console autorizando el dominio HTTPS publicado por AWS Amplify (`https://main.d2ugxmfadmfqab.amplifyapp.com`) para la emisión de ID Tokens.
+3. **Actualización de Web Services en Railway:** se actualizó el despliegue continuo de la imagen Docker del backend en **Railway** desde la rama `main`, configurando las variables de entorno de conexión (`DATABASE_URL` hacia Neon PostgreSQL), firma JWT (`TOKEN_SECRET`), cliente Google (`GOOGLE_CLIENT_ID`) y orígenes permitidos en CORS (`Cors__Origins__0` autorizando AWS Amplify).
+4. **Despliegue de Web Application en AWS Amplify:** se conectó la rama `main` de `flotix-webapp` en **AWS Amplify Hosting** (`d2ugxmfadmfqab`) definiendo `VITE_API_BASE_URL` (apuntando a Railway), `VITE_GOOGLE_CLIENT_ID` y `VITE_PRIMEUI_LICENSE` en la fase de compilación de Vite (`npm ci && npm run build`, salida `dist`).
+5. **Actualización del Landing Page en GitHub Pages:** se actualizaron los botones de acceso, registro y selección de planes en `flotix-website` para redirigir hacia el dominio productivo de AWS Amplify, publicándose automáticamente vía GitHub Pages.
+6. **Verificación integral:** se comprobó la conectividad de extremo a extremo entre el Landing Page en GitHub Pages, la Web Application en AWS Amplify, los endpoints públicos y protegidos en Railway/Scalar y la persistencia en Neon PostgreSQL.
+
+> ![Consola de AWS Amplify Hosting con flotix-webapp desplegado](../assets/images/s4-deploy-aws-amplify.jpg)
+> *Consola de AWS Amplify Hosting (`flotix-webapp`, ID `d2ugxmfadmfqab`): rama de producción `main` con estado `Implementación realizada`*
+
+> ![Variables de entorno en AWS Amplify Hosting](../assets/images/s4-deploy-aws-amplify-env.jpg)
+> *Variables de entorno configuradas en AWS Amplify Hosting (`VITE_API_BASE_URL` hacia Railway, `VITE_GOOGLE_CLIENT_ID` y `VITE_PRIMEUI_LICENSE`; valores sensibles ocultos por seguridad)*
+
+> ![Landing Page desplegado en GitHub Pages conectado a AWS Amplify](../assets/images/s4-landing-plans.png)
+> *Landing Page en GitHub Pages con los llamados a la acción y tarjetas de planes (`Starter`, `Growth`, `Fleet`) redirigiendo hacia AWS Amplify*
 
 - **URL Landing Page (GitHub Pages):** https://upc-pre-202620-1asi0730-8150-devsteam.github.io/flotix-website/
 - **URL Web Application (AWS Amplify):** https://main.d2ugxmfadmfqab.amplifyapp.com
 - **URL Backend API (Railway):** https://flotix-platform-production.up.railway.app
-- **URL Documentación Scalar:** https://flotix-platform-production.up.railway.app/scalar
+- **URL Documentación Scalar (Railway):** https://flotix-platform-production.up.railway.app/scalar
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 

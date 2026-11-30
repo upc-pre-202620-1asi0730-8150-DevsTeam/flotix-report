@@ -16,6 +16,7 @@
 > ![Wireframes de baja fidelidad de la Web Application (Dashboard, Vehículos, Conductores, Combustible, Mantenimiento, Monitoreo GPS, Talleres, Reportes)](../assets/images/wireframe-incidencias.png)
 > ![Wireframes de baja fidelidad de la Web Application (Dashboard, Vehículos, Conductores, Combustible, Mantenimiento, Monitoreo GPS, Talleres, Reportes)](../assets/images/wireframe-monitoreo.png)
 > ![Wireframes de baja fidelidad de la Web Application (Dashboard, Vehículos, Conductores, Combustible, Mantenimiento, Monitoreo GPS, Talleres, Reportes)](../assets/images/wireframe-talleres.png)
+> ![Wireframes de baja fidelidad de la Web Application (Dashboard, Vehículos, Conductores, Combustible, Mantenimiento, Monitoreo GPS, Talleres, Reportes)](../assets/images/wireframe-reportes.png)
 > ![Wireframes de baja fidelidad de la Web Application (Dashboard, Vehículos, Conductores, Combustible, Mantenimiento, Monitoreo GPS, Talleres, Reportes)](../assets/images/wireframe-iot.png)
 > ![Wireframes de baja fidelidad de la Web Application (Dashboard, Vehículos, Conductores, Combustible, Mantenimiento, Monitoreo GPS, Talleres, Reportes)](../assets/images/wireframe-configuracion.png)
 
@@ -49,6 +50,7 @@
 > ![Mock-ups de alta fidelidad de la Web Application](../assets/images/mockup-incidencias.png)
 > ![Mock-ups de alta fidelidad de la Web Application](../assets/images/mockup-monitoreo.png)
 > ![Mock-ups de alta fidelidad de la Web Application](../assets/images/mockup-talleres.png)
+> ![Mock-ups de alta fidelidad de la Web Application](../assets/images/mockup-reportes.png)
 > ![Mock-ups de alta fidelidad de la Web Application](../assets/images/mockup-iot.png)
 > ![Mock-ups de alta fidelidad de la Web Application](../assets/images/mockup-configuracion.png)
 
@@ -57,7 +59,7 @@
 
 
 
-Se definieron los siguientes flujos de usuario (User Flows) para el rol Administrador:
+Se definieron los siguientes flujos de usuario (User Flows) para los roles Administrador, Mecánica y Conductor:
 
 
 
@@ -85,9 +87,37 @@ Como administrador, quiero consultar talleres disponibles, para gestionar servic
 
 
 
-> **Figura 25.** User Flow Diagrams de los cuatro objetivos anteriores.
+**Goal 5 — Consultar solicitudes de mantenimiento**
+
+Como mecánica, quiero consultar las solicitudes de mantenimiento, para identificar los vehículos que necesitan atención.
+
+
+
+**Goal 6 — Consultar el vehículo asignado**
+
+Como conductor, quiero consultar la información del vehículo que tengo asignado, para conocer su estado antes de realizar mis operaciones de transporte.
+
+
+
+**Goal 7 — Consultar consumo de combustible**
+
+Como conductor, quiero consultar mi consumo de combustible en periodos, para evaluar mis gastos y mejorar la eficiencia de mis rutas.
+
+
+
+**Goal 8 — Analizar el rendimiento de la flota mediante reportes**
+
+Como administrador, quiero generar reportes de la flota, para analizar información operativa y tomar decisiones.
+
+
+
+> **Figura 25.** User Flow Diagrams para los roles Administrador, Mecánica y Conductor.
 >
-> ![User Flow Diagrams de los cuatro objetivos anteriores](../assets/images/goal1.png)
-> ![User Flow Diagrams de los cuatro objetivos anteriores](../assets/images/goal2.png)
-> ![User Flow Diagrams de los cuatro objetivos anteriores](../assets/images/goal3.png)
-> ![User Flow Diagrams de los cuatro objetivos anteriores](../assets/images/goal4.png)
+> ![User Flow Diagrams para los roles Administrador, Mecánica y Conductor](../assets/images/goal1.png)
+> ![User Flow Diagrams para los roles Administrador, Mecánica y Conductor](../assets/images/goal2.png)
+> ![User Flow Diagrams para los roles Administrador, Mecánica y Conductor](../assets/images/goal3.png)
+> ![User Flow Diagrams para los roles Administrador, Mecánica y Conductor](../assets/images/goal4.png)
+> ![User Flow Diagrams para los roles Administrador, Mecánica y Conductor](../assets/images/goal5.png)
+> ![User Flow Diagrams para los roles Administrador, Mecánica y Conductor](../assets/images/goal6.png)
+> ![User Flow Diagrams para los roles Administrador, Mecánica y Conductor](../assets/images/goal7.png)
+> ![User Flow Diagrams para los roles Administrador, Mecánica y Conductor](../assets/images/goal8.png)

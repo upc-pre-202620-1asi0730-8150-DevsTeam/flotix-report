@@ -62,20 +62,32 @@ El video *About-the-Team* inicia con la presentación de **Flotix** correspondie
 
 # Bibliografía
 
-América Televisión. (n.d.). *El 67% del transporte en Lima es informal.* https://www.americatv.com.pe/noticitransporte-lima-informal-n496993
+América Televisión. (n.d.). *El 67% del transporte en Lima es informal.* https://www.americatv.com.pe/noticias/actualidad/67-transporte-lima-informal-n496993
+
+Asociación Automotriz del Perú. (2025). *Parque automotor nacional 2025* [Revista Movilidad, Ed. N.° 6]. https://aap.org.pe/storage/revistas/pdfs/movilidad-edicion-n6-1.pdf
 
 Chen, M.-C., Yeh, C.-T., & Wang, Y.-S. (2020). Eco-driving for urban bus with big data analytics. *Journal of Ambient Intelligence and Humanized Computing.* https://doi.org/10.1007/s12652-020-02287-2
 
-Fleetistics. (n.d.). *Fleet telematics ROI calculator: Estimate your savings.* https://fleetistics.com/fleettelematics-roi-calculator/
+Fleetistics. (n.d.). *Fleet telematics ROI calculator: Estimate your savings.* https://fleetistics.com/fleet-telematics-roi-calculator/
 
-Gestión. (2023, noviembre). *ATU: En cuatro meses aumentó en más del 600% los taxistas formales en Lima y Callao.* https://gestion.pe/peru/atu-en-cuatro-meses-aumento-en-mas-del600-los-taxistas-formales-en-lima-y-callao-noticia/
+Gestión. (2023, noviembre). *ATU: En cuatro meses aumentó en más del 600% los taxistas formales en Lima y Callao.* https://gestion.pe/peru/atu-en-cuatro-meses-aumento-en-mas-del-600-los-taxistas-formales-en-lima-y-callao-noticia/
 
-Gestión. (n.d.-a). *El 89% de empresas de transporte interprovincial sería informal.* https://gestion.pe/economia/empresas/89-empresas-transporte-interprovincial-seria-informal263053-noticia/
+Gestión. (n.d.-a). *El 89% de empresas de transporte interprovincial sería informal.* https://gestion.pe/economia/empresas/89-empresas-transporte-interprovincial-seria-informal-263053-noticia/
 
-Gestión. (n.d.-b). *Transformación digital avanza entre las pymes, aunque seis de cada diez aún no culminan el proceso.* https://gestion.pe/economia/empresas/transformacion-digital-avanzaentre-las-pymes-aunque-seis-de-cada-diez-aun-no-culminan-el-proceso-noticia/
+Gestión. (n.d.-b). *Transformación digital avanza entre las pymes, aunque seis de cada diez aún no culminan el proceso.* https://gestion.pe/economia/empresas/transformacion-digital-avanza-entre-las-pymes-aunque-seis-de-cada-diez-aun-no-culminan-el-proceso-noticia/
 
 Instituto Nacional de Estadística e Informática. (2025). *Lima Metropolitana concentra el 42,2% de las empresas que existen en el país* [Nota de prensa]. Plataforma del Estado Peruano. https://www.gob.pe/institucion/inei/noticias/1334404-lima-metropolitana-concentra-el-42-2-de-las-empresas-que-existen-en-el-pais
 
-Lima Cómo Vamos. (2014). *Cuarto informe de resultados sobre calidad de vida: Evaluando la gestión en Lima.* https://www.limacomovamos.org/cm/wp-content/uploads/2015/01/InformeEvaluandoLimLoya
+Lima Cómo Vamos. (2014). *Cuarto informe de resultados sobre calidad de vida: Evaluando la gestión en Lima.* https://www.limacomovamos.org/trabajo/descarga-evaluando-la-gestion-en-lima-2013/
 
-RCR Perú. (n.d.). *Transformación digital avanza, pero aún el 60% de las pymes no completa el proceso.* https://www.rcrperu.com/transformacion-digital-avanza-pero-aun-el-60-delas-pymes-no-completa-el-proceso/
+Loyalty Logistics. (n.d.). *Fuel costs and operating expenses in freight transportation.* https://www.whyloyalty.com/
+
+Pinals, L., Guo, F., Ahn, K., Madden, S., & Rakha, H. (2025). Safe driving is sustainable driving: An interpretable telematics methodology. *Transportation Research Record: Journal of the Transportation Research Board.* https://doi.org/10.1177/03611981251346774
+
+RCR Perú. (n.d.). *Transformación digital avanza, pero aún el 60% de las pymes no completa el proceso.* https://www.rcrperu.com/transformacion-digital-avanza-pero-aun-el-60-de-las-pymes-no-completa-el-proceso/
+
+Repositorio Institucional UPN. (n.d.). *Monitoreo y control de consumo de combustible en flotas de transporte* [Tesis de pregrado, Universidad Privada del Norte]. https://repositorio.upn.edu.pe/handle/11537/24292
+
+vLex Perú. (n.d.). *Normativa del Servicio de Taxi Metropolitano (SETAME) en Lima Metropolitana.* https://vlex.com.pe/
+
+Zonar Systems Perú. (n.d.). *Control y monitoreo de combustible mediante telemetría y GPS en el Perú.* https://zonar.com.pe/blog/osinergmin-precio-combustible-peru-2026/
